@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Travelling Salesperson Problem (Theory) | DAA Portfolio</title>
+<!-- Relative paths so the site works on GitHub Pages -->
+
+<script defer="" src="../../js/script.js"></script>
+<script defer="" src="../../js/title-font.js"></script>
+</head>
+<body style="box-sizing:border-box; margin:0;   line-height:1.7;   display:flex; flex-direction:column; min-height:100vh; font-family:'Segoe UI',Arial,sans-serif; font-size:16px; color:#222222; background:#f6f7f4;">
+<!-- Shared dark hero header and navigation -->
+<nav aria-label="Main navigation" data-nav="" data-style-max600="padding:10px 16px;" style="box-sizing:border-box; position:relative; z-index:5; color:#fff; background:#303030; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; align-content:space-between; justify-content:space-between; column-gap:18px;">
+<a data-style-hover="color:#ffda32;" href="../../index.html" style="box-sizing:border-box; color:#fff; text-decoration:none;   white-space:nowrap; order:1; font-weight:400; font-size:20px; letter-spacing:0;">DAA Portfolio</a>
+<button aria-controls="nav-menu" aria-expanded="false" data-nav-toggle="" data-style-max900="display:block; flex:0 0 100%; text-align:center; padding:8px 10px;" style="box-sizing:border-box; display:none; width:100%; padding:14px 20px; background:none; border:0; color:#fff; font:inherit; font-size:1.05rem; text-align:left; cursor:pointer; order:4;">Menu</button>
+<ul data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:5; background:#222; justify-content:flex-start;" data-style-open="display:flex;" id="nav-menu" style="box-sizing:border-box; list-style:none;  padding:0; max-width:none; display:flex;   order:3; width:100%; margin:0; justify-content:center; flex-wrap:wrap;">
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../index.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Home</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../introduction.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Introduction</a></li>
+<li data-dropdown="" data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative; display:flex; flex-wrap:wrap">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 0 12px 10px;" data-style-max900="width:auto; text-align:left; padding:12px 0 12px 16px; flex:1;" style="box-sizing:border-box; display:block; padding:12px 0 12px 11px; flex:1; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;" href="../self-learning.html">Self-Learning</a>
+<button aria-label="Show Self-Learning topics" aria-expanded="false" data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px 12px 5px;" data-style-max900="padding:12px 16px;" data-submenu-toggle="" style="box-sizing:border-box; display:block; padding:12px 11px 12px 5px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;"><span aria-hidden="true" style="box-sizing:border-box;">⌄</span></button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/theory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Theory</a>
+<button aria-expanded="false" aria-label="Show Theory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/masters-theorem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Master's Theorem</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/laboratory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Laboratory</a>
+<button aria-expanded="false" aria-label="Show Laboratory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../open-ended-experiment.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Open-Ended Experiment</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../learning-reflections.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Reflections</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../about-me.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">About Me</a></li>
+</ul>
+<button aria-expanded="false" aria-label="Show site search" data-search-toggle="" data-style-hover="color:#ffda32;" data-style-max900="padding:5px;" style="box-sizing:border-box; border:0; color:#fff; background:transparent; font-size:2rem; line-height:1; cursor:pointer; padding:6px 0 6px 12px; order:2;" type="button"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:block;"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+<form action="../../index.html" data-search-panel="" data-style-open="display:flex; gap:6px;" role="search" style="box-sizing:border-box; display:none; position:absolute; right:28px; top:58px; background:#fff; padding:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); border-radius:4px; z-index:70;">
+<label for="site-search-input" style="box-sizing:border-box; position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Search this portfolio</label>
+<input id="site-search-input" placeholder="Search topics..." style="box-sizing:border-box; padding:9px 10px; border:1px solid #ccd3ce; border-radius:3px; min-width:190px; font:inherit; color:#222;" type="search"/>
+<button data-style-hover="background:#10392d;" style="box-sizing:border-box; background:#174c3c; color:#fff; border:0; border-radius:3px; padding:8px 12px; cursor:pointer; font:inherit;" type="submit">Search</button>
+</form>
+</nav>
+<header data-style-max600="min-height:300px;" style="box-sizing:border-box; position:relative; min-height:400px; overflow:visible; color:#fff; font-family:'Segoe UI',Arial,sans-serif; background:#303030 url('../../assets/images/header-map.png') center top / 1600px 440px repeat;">
+<div data-title-wrap="" style="box-sizing:border-box; position:absolute; z-index:1; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; padding:0 16px; pointer-events:none;">
+<div style="box-sizing:border-box; display:inline-block; min-width:min(827px,100%); max-width:100%;">
+<h1 style="margin:0; color:#fff; font-family:PortfolioTitle,'Bahnschrift Light Condensed','Arial Narrow','Segoe UI',Arial,sans-serif; font-weight:300; font-size:clamp(34px,6.2vw,96px); line-height:1.15; text-transform:uppercase; text-wrap:balance; overflow-wrap:break-word;">Traveling Salesperson Problem <br style="box-sizing:border-box;"/>(TSP)</h1>
+<span aria-hidden="true" style="display:block; height:clamp(8px,1.1vw,15px); background:#ffda32; margin-top:10px;"></span>
+</div>
+</div>
+</header>
+
+<main style="padding: 25px;    font-family:'Segoe UI',Arial,sans-serif; color:#222222; line-height:1.7; background:#f6f7f4; font-size:16px;">
+
+    <!-- Main Heading -->
+    <h1 style="font-weight: bold; color: #1f3a5f; font-size:clamp(28px,3vw,32px);">
+        Traveling Salesperson Problem Using Branch and Bound
+    </h1>
+
+    <!-- Introduction -->
+    <section style="padding: 25px; background-color: #f5f7fa; ">
+        <h2 style="color: #1f3a5f; font-size:24px;">1. Introduction</h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The Traveling Salesperson Problem (TSP) is a well-known
+            optimization problem in computer science. It involves
+            finding the shortest possible route for a salesperson
+            who must visit every city exactly once and return to
+            the starting city.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The Branch and Bound technique is used to solve this
+            problem by systematically exploring possible solutions
+            and eliminating paths that cannot produce a better
+            solution than the best one already found.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            This approach reduces unnecessary searching compared
+            with checking every possible route, although the
+            worst-case running time remains exponential.
+        </p>
+    </section>
+
+    <!-- Definition -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            2. Definition of Traveling Salesperson Problem
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The Traveling Salesperson Problem is an optimization
+            problem in which a salesperson must visit a given set
+            of cities exactly once, starting from a particular
+            city and returning to the starting city, while
+            minimizing the total travel cost.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Important conditions:</b></p>
+
+        <ul style="font-size: 16px;">
+            <li>Every city must be visited exactly once.</li>
+            <li>The journey must return to the starting city.</li>
+            <li>The total travel cost must be minimized.</li>
+            <li>The route must form a complete tour.</li>
+        </ul>
+    </section>
+
+    <!-- Example -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            3. Basic Example of TSP
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Consider four cities A, B, C and D. The salesperson
+            starts from city A, visits every other city exactly
+            once and finally returns to A.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Example route:</b></p>
+
+        <div style="padding: 18px; background-color: #f5f7fa; ">
+            <p style="font-size: 20px; font-weight: bold; color: #1f3a5f; text-align: center; line-height:1.7;">
+                A → B → C → D → A
+            </p>
+            <p style="font-size: 16px; text-align: center; line-height:1.7;">
+                The objective is to find the route with the minimum total cost.
+            </p>
+        </div>
+    </section>
+
+    <!-- Branch and Bound -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            4. Branch and Bound Technique
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">4.1 Definition</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Branch and Bound is an algorithm design technique used
+            to solve optimization problems. It divides a problem
+            into smaller subproblems and calculates a bound on the
+            best possible solution that each subproblem can produce.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            If a subproblem cannot produce a solution better than
+            the current best solution, it is eliminated from further
+            consideration. This process is called pruning.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">4.2 Main Components</h3>
+
+        <ul style="font-size: 16px;">
+            <li><b>Branching:</b> Dividing the problem into smaller subproblems.</li>
+            <li><b>Bounding:</b> Calculating a lower or upper bound on a possible solution.</li>
+            <li><b>Pruning:</b> Eliminating subproblems that cannot improve the current best solution.</li>
+            <li><b>Optimal Solution:</b> The best valid solution found after exploring the necessary subproblems.</li>
+        </ul>
+    </section>
+
+    <!-- Working -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            5. Working of Branch and Bound for TSP
+        </h2>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            The algorithm works through the following steps:
+        </p>
+
+        <ol style="font-size: 16px;">
+            <li>Start from the selected initial city.</li>
+            <li>Generate possible next cities using branching.</li>
+            <li>Calculate a lower bound for each partial route.</li>
+            <li>Compare each bound with the cost of the best complete tour found so far.</li>
+            <li>Prune a partial route if its lower bound is not smaller than the best known tour cost.</li>
+            <li>Continue exploring the remaining promising routes.</li>
+            <li>Return the complete tour with the minimum cost.</li>
+        </ol>
+    </section>
+
+    <!-- State Space Tree -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            6. State-Space Tree
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">6.1 Definition</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A State-Space Tree is a tree-like structure that
+            represents all possible states or partial solutions
+            of a problem. In TSP, each node represents a partial
+            route, and each branch represents a decision to visit
+            another city.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">6.2 Example Structure</h3>
+
+        <div style="padding: 20px; background-color: #f5f7fa; text-align: center; border: 1px solid #ddd; overflow-x: auto;">
+            <svg viewBox="0 0 650 320" width="100%" style="max-width: 650px; font-family: Arial, sans-serif;">
+                <g stroke="#777" stroke-width="2" fill="none">
+                    <path d="M325 40 L150 115"/>
+                    <path d="M325 40 L325 115"/>
+                    <path d="M325 40 L500 115"/>
+                    <path d="M150 145 L75 220"/>
+                    <path d="M150 145 L225 220"/>
+                    <path d="M325 145 L325 220"/>
+                    <path d="M500 145 L425 220"/>
+                    <path d="M500 145 L575 220"/>
+                </g>
+                <g fill="#1f3a5f" stroke="#1f3a5f">
+                    <rect x="275" y="10" width="100" height="40" rx="6"/>
+                    <rect x="105" y="110" width="90" height="40" rx="6"/>
+                    <rect x="280" y="110" width="90" height="40" rx="6"/>
+                    <rect x="455" y="110" width="90" height="40" rx="6"/>
+                </g>
+                <g fill="#fff" font-size="15" text-anchor="middle">
+                    <text x="325" y="36">A</text>
+                    <text x="150" y="136">A → B</text>
+                    <text x="325" y="136">A → C</text>
+                    <text x="500" y="136">A → D</text>
+                </g>
+                <g fill="#e4edf7" stroke="#1f3a5f" stroke-width="1.5">
+                    <rect x="35" y="215" width="80" height="40" rx="6"/>
+                    <rect x="185" y="215" width="80" height="40" rx="6"/>
+                    <rect x="285" y="215" width="80" height="40" rx="6"/>
+                    <rect x="385" y="215" width="80" height="40" rx="6"/>
+                    <rect x="535" y="215" width="80" height="40" rx="6"/>
+                </g>
+                <g fill="#1f3a5f" font-size="14" text-anchor="middle">
+                    <text x="75" y="240">A-B-C</text>
+                    <text x="225" y="240">A-B-D</text>
+                    <text x="325" y="240">A-C-B</text>
+                    <text x="425" y="240">A-D-B</text>
+                    <text x="575" y="240">A-D-C</text>
+                </g>
+                <text x="325" y="295" font-size="14" fill="#555" text-anchor="middle">
+                    Illustrative partial routes in a state-space tree
+                </text>
+            </svg>
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The root node represents the starting city. Its child
+            nodes represent the possible next cities. Further
+            levels represent additional cities selected in the route.
+            Branches can be pruned when their bounds show that they
+            cannot lead to a better solution.
+        </p>
+    </section>
+
+    <!-- Bounding Function -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            7. Bounding Function
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">7.1 Definition</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A bounding function estimates the minimum possible
+            cost of completing a partial solution. For a
+            minimization problem such as TSP, this is called
+            a lower bound.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The lower bound must not be greater than the actual
+            minimum completion cost of that partial route.
+            A valid lower bound helps determine whether a branch
+            can be safely eliminated.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">7.2 Basic Bounding Principle</h3>
+
+        <div style="padding: 18px; background-color: #f5f7fa; text-align: center;">
+            <p style="font-size: 19px; font-weight: bold; line-height:1.7;">
+                Lower Bound = Cost Already Travelled + Estimated Minimum Remaining Cost
+            </p>
+        </div>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            The estimated remaining cost must be calculated using
+            a valid lower-bound method.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">7.3 Purpose of Bounding</h3>
+
+        <ul style="font-size: 16px;">
+            <li>Estimates the minimum cost of completing a partial route.</li>
+            <li>Helps identify promising branches.</li>
+            <li>Reduces unnecessary exploration.</li>
+            <li>Supports finding the optimal solution efficiently in practice.</li>
+        </ul>
+    </section>
+
+    <!-- Pruning -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            8. Pruning
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">8.1 Definition</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Pruning is the process of eliminating a branch from
+            the state-space tree when it cannot produce a better
+            solution than the current best known solution.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">8.2 Pruning Condition</h3>
+
+        <div style="padding: 18px; background-color: #f5f7fa; text-align: center;">
+            <p style="font-size: 19px; font-weight: bold; line-height:1.7;">
+                If Lower Bound ≥ Best Known Tour Cost, Prune the Branch.
+            </p>
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Since the lower bound is the minimum possible completion
+            cost for that branch, the branch cannot improve the
+            current best tour when its bound is equal to or greater
+            than the best known cost.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">8.3 Example</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Suppose the best complete tour found so far has a cost
+            of 50.
+        </p>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+            <thead>
+                <tr style="background-color: #1f3a5f; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Branch</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Lower Bound</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Decision</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Branch A</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">35</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Explore</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Branch B</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">50</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Prune</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Branch C</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">65</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Prune</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Branch A is explored because its lower bound is less
+            than 50. Branches B and C are pruned because neither
+            can improve the current best tour.
+        </p>
+    </section>
+
+    <!-- Complete Example -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            9. Step-by-Step Working Example
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Consider four cities A, B, C and D with the following
+            symmetric travel-cost matrix. The diagonal entries
+            are zero because the cost of travelling from a city
+            to itself is zero.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">9.1 Cost Matrix</h3>
+
+        <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 16px;">
+            <thead>
+                <tr style="background-color: #1f3a5f; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">City</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">A</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">B</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">C</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">D</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f5f7fa;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">A</th>
+                    <td style="padding: 12px; border: 1px solid #ddd;">0</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">10</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">15</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">20</td>
+                </tr>
+                <tr>
+                    <th style="padding: 12px; border: 1px solid #ddd;">B</th>
+                    <td style="padding: 12px; border: 1px solid #ddd;">10</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">0</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">35</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">25</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">C</th>
+                    <td style="padding: 12px; border: 1px solid #ddd;">15</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">35</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">0</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">30</td>
+                </tr>
+                <tr>
+                    <th style="padding: 12px; border: 1px solid #ddd;">D</th>
+                    <td style="padding: 12px; border: 1px solid #ddd;">20</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">25</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">30</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">0</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="color: #444; font-size:21px;">9.2 Possible Routes</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Starting from A, the possible complete tours are:
+        </p>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+            <thead>
+                <tr style="background-color: #1f3a5f; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Route</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Cost Calculation</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">A → B → C → D → A</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">10 + 35 + 30 + 20</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">95</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">A → B → D → C → A</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">10 + 25 + 30 + 15</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">80</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">A → C → B → D → A</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">15 + 35 + 25 + 20</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">95</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">A → C → D → B → A</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">15 + 30 + 25 + 10</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">80</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">A → D → B → C → A</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">20 + 25 + 35 + 15</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">95</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">A → D → C → B → A</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">20 + 30 + 35 + 10</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">95</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="color: #444; font-size:21px;">9.3 Finding the Optimal Route</h3>
+
+        <ol style="font-size: 16px;">
+            <li>Start from city A.</li>
+            <li>Generate branches for B, C and D.</li>
+            <li>Calculate lower bounds for the partial routes.</li>
+            <li>Explore promising branches and update the best complete tour.</li>
+            <li>Prune branches whose lower bounds are greater than or equal to the best known tour cost.</li>
+            <li>Continue until no promising branches remain.</li>
+        </ol>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The six tours listed above show that the minimum cost
+            is 80. The two routes with this cost are:
+        </p>
+
+        <div style="padding: 18px; background-color: #f5f7fa; ">
+            <p style="font-size: 18px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                A → B → D → C → A
+            </p>
+            <p style="font-size: 18px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                A → C → D → B → A
+            </p>
+            <p style="font-size: 18px; font-weight: bold; line-height:1.7;">
+                Minimum Cost = 80
+            </p>
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            <b>Note:</b> The six-route table is used to verify the
+            optimal answer. A Branch and Bound implementation can
+            avoid examining all complete tours by using valid
+            lower bounds to prune branches. The exact branches
+            pruned depend on the selected bounding method and
+            exploration order.
+        </p>
+    </section>
+
+    <!-- Pseudocode -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            10. Pseudocode for TSP Using Branch and Bound
+        </h2>
+
+        <div style="padding: 15px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+            <pre style="font-size: 15px; white-space: pre-wrap;">
+TSP-BRANCH-AND-BOUND()
+
+    bestCost = INFINITY
+    bestTour = EMPTY
+
+    Create root node with starting city A
+    Calculate lower bound of root node
+
+    Insert root node into priority queue
+
+    WHILE priority queue is not empty
+
+        Remove node with smallest lower bound
+
+        IF node.lowerBound >= bestCost
+            CONTINUE
+
+        IF all cities have been visited
+
+            Calculate cost of returning to A
+
+            IF complete tour cost < bestCost
+                bestCost = complete tour cost
+                bestTour = current route
+
+        ELSE
+
+            FOR each unvisited city
+
+                Create a child node
+                Add the selected city to the route
+
+                Calculate child's lower bound
+
+                IF child's lower bound < bestCost
+                    Insert child into priority queue
+
+    RETURN bestTour and bestCost
+            </pre>
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            This is high-level pseudocode. A practical implementation
+            must define a valid lower-bound calculation, handle
+            unreachable routes where applicable, and correctly
+            calculate the final return-to-start cost.
+        </p>
+    </section>
+
+    <!-- Complexity -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            11. Time and Space Complexity Analysis
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The Traveling Salesperson Problem has a large number
+            of possible routes. Branch and Bound can reduce the
+            number of routes explored by pruning unpromising
+            branches, but its worst-case complexity remains
+            exponential.
+        </p>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+            <thead>
+                <tr style="background-color: #1f3a5f; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Analysis</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Complexity</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Explanation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Worst-Case Time</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(n!)</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">May explore a factorial number of routes.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Space Complexity</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(n!) in the worst case</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">A search structure may store many partial states.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Here, n represents the number of cities. Actual
+            performance depends on the quality of the bounding
+            function, the order in which branches are explored
+            and the available memory.
+        </p>
+    </section>
+
+    <!-- Comparison -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            12. Comparison with Brute Force
+        </h2>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+            <thead>
+                <tr style="background-color: #1f3a5f; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Feature</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Brute Force</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Branch and Bound</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Approach</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Checks all possible tours</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Explores promising tours</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Pruning</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Not used</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Used to eliminate branches</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Worst-Case Time</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(n!)</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(n!)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Practical Performance</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Often expensive</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Can be faster when effective pruning is possible</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Implementation</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Simple</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">More complex</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Applications -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            13. Applications of TSP
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li><b>Delivery Services:</b> Finding efficient delivery routes.</li>
+            <li><b>Transportation:</b> Planning routes between multiple locations.</li>
+            <li><b>Logistics:</b> Optimizing movement of goods.</li>
+            <li><b>Manufacturing:</b> Planning machine operations and tool movement.</li>
+            <li><b>Computer Networks:</b> Studying efficient routing and network optimization problems.</li>
+            <li><b>Robotics:</b> Planning paths for robots that must visit several locations.</li>
+        </ul>
+    </section>
+
+    <!-- Advantages -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            14. Advantages
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>Can find an optimal solution when used with valid bounds and complete search.</li>
+            <li>Reduces unnecessary exploration through pruning.</li>
+            <li>Can perform better than brute force in practical cases.</li>
+            <li>Uses lower bounds to guide the search process.</li>
+            <li>Can be adapted to many optimization problems.</li>
+        </ul>
+    </section>
+
+    <!-- Limitations -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            15. Limitations
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>Worst-case running time is exponential.</li>
+            <li>Requires a suitable bounding function.</li>
+            <li>May consume large amounts of memory.</li>
+            <li>Performance depends on the quality of pruning.</li>
+            <li>Implementation is more complicated than brute force.</li>
+        </ul>
+    </section>
+
+    <!-- Conclusion -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            16. Conclusion
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The Traveling Salesperson Problem is an important
+            optimization problem that aims to find the minimum-cost
+            route visiting every city exactly once and returning
+            to the starting city.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Branch and Bound solves this problem by dividing it
+            into smaller subproblems, calculating lower bounds
+            and pruning branches that cannot improve the current
+            best solution. Although its worst-case complexity is
+            exponential, it can reduce unnecessary searching
+            and improve practical performance.
+        </p>
+    </section>
+
+    <!-- References -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            17. References
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>Introduction to Algorithms – Thomas H. Cormen et al.</li>
+            <li>Fundamentals of Computer Algorithms – Ellis Horowitz and Sartaj Sahni.</li>
+            <li>Design and Analysis of Algorithms – Course learning materials.</li>
+            <li>Algorithm Design – Jon Kleinberg and Éva Tardos.</li>
+        </ul>
+    </section>
+
+    <!-- Closing -->
+    <section style="margin-top: 30px; padding: 20px; background-color: #f5f7fa; text-align: center; border-radius: 5px;">
+        <h2 style="color: #1f3a5f; font-size:24px;">
+            End of Topic
+        </h2>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Thank you for exploring the Traveling Salesperson Problem
+            using Branch and Bound.
+        </p>
+
+        <p style="font-size: 14px; font-style: italic; color: #555; line-height:1.7;">
+            Design and Analysis of Algorithms – Learning Portfolio
+        </p>
+    </section>
+
+</main>
+</body>
+</html>

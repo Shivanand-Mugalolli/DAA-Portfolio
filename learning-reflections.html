@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Learning Reflections | DAA Portfolio</title>
+<!-- Relative paths so the site works on GitHub Pages -->
+
+<script defer="" src="js/script.js"></script>
+<script defer="" src="js/title-font.js"></script>
+</head>
+<body style="box-sizing:border-box; margin:0;   line-height:1.7;   display:flex; flex-direction:column; min-height:100vh; font-family:'Segoe UI',Arial,sans-serif; font-size:16px; color:#222222; background:#f6f7f4;">
+<!-- Shared dark hero header and navigation -->
+<nav aria-label="Main navigation" data-nav="" data-style-max600="padding:10px 16px;" style="box-sizing:border-box; position:relative; z-index:5; color:#fff; background:#303030; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; align-content:space-between; justify-content:space-between; column-gap:18px;">
+<a data-style-hover="color:#ffda32;" href="index.html" style="box-sizing:border-box; color:#fff; text-decoration:none;   white-space:nowrap; order:1; font-weight:400; font-size:20px; letter-spacing:0;">DAA Portfolio</a>
+<button aria-controls="nav-menu" aria-expanded="false" data-nav-toggle="" data-style-max900="display:block; flex:0 0 100%; text-align:center; padding:8px 10px;" style="box-sizing:border-box; display:none; width:100%; padding:14px 20px; background:none; border:0; color:#fff; font:inherit; font-size:1.05rem; text-align:left; cursor:pointer; order:4;">Menu</button>
+<ul data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:5; background:#222; justify-content:flex-start;" data-style-open="display:flex;" id="nav-menu" style="box-sizing:border-box; list-style:none;  padding:0; max-width:none; display:flex;   order:3; width:100%; margin:0; justify-content:center; flex-wrap:wrap;">
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="index.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Home</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="introduction.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Introduction</a></li>
+<li data-dropdown="" data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative; display:flex; flex-wrap:wrap">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 0 12px 10px;" data-style-max900="width:auto; text-align:left; padding:12px 0 12px 16px; flex:1;" style="box-sizing:border-box; display:block; padding:12px 0 12px 11px; flex:1; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;" href="self-learning/self-learning.html">Self-Learning</a>
+<button aria-label="Show Self-Learning topics" aria-expanded="false" data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px 12px 5px;" data-style-max900="padding:12px 16px;" data-submenu-toggle="" style="box-sizing:border-box; display:block; padding:12px 11px 12px 5px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;"><span aria-hidden="true" style="box-sizing:border-box;">⌄</span></button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="self-learning/theory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Theory</a>
+<button aria-expanded="false" aria-label="Show Theory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/masters-theorem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Master's Theorem</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="self-learning/laboratory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Laboratory</a>
+<button aria-expanded="false" aria-label="Show Laboratory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="open-ended-experiment.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Open-Ended Experiment</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a aria-current="page" data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="learning-reflections.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; font-weight:600; background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32;">Reflections</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="about-me.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">About Me</a></li>
+</ul>
+<button aria-expanded="false" aria-label="Show site search" data-search-toggle="" data-style-hover="color:#ffda32;" data-style-max900="padding:5px;" style="box-sizing:border-box; border:0; color:#fff; background:transparent; font-size:2rem; line-height:1; cursor:pointer; padding:6px 0 6px 12px; order:2;" type="button"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:block;"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+<form action="index.html" data-search-panel="" data-style-open="display:flex; gap:6px;" role="search" style="box-sizing:border-box; display:none; position:absolute; right:28px; top:58px; background:#fff; padding:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); border-radius:4px; z-index:70;">
+<label for="site-search-input" style="box-sizing:border-box; position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Search this portfolio</label>
+<input id="site-search-input" placeholder="Search topics..." style="box-sizing:border-box; padding:9px 10px; border:1px solid #ccd3ce; border-radius:3px; min-width:190px; font:inherit; color:#222;" type="search"/>
+<button data-style-hover="background:#10392d;" style="box-sizing:border-box; background:#174c3c; color:#fff; border:0; border-radius:3px; padding:8px 12px; cursor:pointer; font:inherit;" type="submit">Search</button>
+</form>
+</nav>
+<header data-style-max600="min-height:300px;" style="box-sizing:border-box; position:relative; min-height:400px; overflow:visible; color:#fff; font-family:'Segoe UI',Arial,sans-serif; background:#303030 url('assets/images/header-map.png') center top / 1600px 440px repeat;">
+<div data-title-wrap="" style="box-sizing:border-box; position:absolute; z-index:1; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; padding:0 16px; pointer-events:none;">
+<div style="box-sizing:border-box; display:inline-block; min-width:min(827px,100%); max-width:100%;">
+<h1 style="margin:0; color:#fff; font-family:PortfolioTitle,'Bahnschrift Light Condensed','Arial Narrow','Segoe UI',Arial,sans-serif; font-weight:300; font-size:clamp(34px,6.2vw,96px); line-height:1.15; text-transform:uppercase; text-wrap:balance; overflow-wrap:break-word;">Learning Reflection</h1>
+<span aria-hidden="true" style="display:block; height:clamp(8px,1.1vw,15px); background:#ffda32; margin-top:10px;"></span>
+</div>
+</div>
+</header>
+
+<main style="padding: 25px;    font-family:'Segoe UI',Arial,sans-serif; color:#222222; line-height:1.7; background:#f6f7f4; font-size:16px;">
+
+    <!-- Reflection Welcome Section -->
+    <section id="reflection" style="margin-bottom: 35px; padding: 25px; background-color: #f5f7fa; ">
+
+        <h2 style="font-weight: bold; font-style: normal; color: #1f3a5f; margin-top: 0; margin-bottom: 12px; font-size:24px;">
+            Reflection on Design and Analysis of Algorithms
+        </h2>
+
+        <h3 style="font-weight: 600; font-style: italic; color: #555; margin-bottom: 18px; font-size:21px;">
+            My Learning Journey and Experience
+        </h3>
+
+        <p style="font-size: 16px; text-align: justify; margin-bottom: 15px; line-height:1.7;">
+            Studying Design and Analysis of Algorithms has been a valuable
+            learning experience throughout this semester. This course helped
+            me understand how to approach computational problems logically,
+            design suitable algorithms, and develop efficient solutions.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Through theoretical concepts, assignments, laboratory experiments,
+            and practical implementations, I gained a better understanding
+            of how algorithms work and how their performance can be evaluated.
+        </p>
+
+    </section>
+
+
+    <!-- Overall Learning Experience -->
+    <section id="learning-experience" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            1. Overall Learning Experience
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Throughout this course, I learned that algorithm design is
+            an important part of computer science. Every computational
+            problem can have different approaches, but selecting an
+            appropriate and efficient approach is essential.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Initially, understanding algorithm analysis, recurrence
+            relations, and mathematical complexity was challenging.
+            However, solving examples step by step and implementing
+            algorithms helped me understand these concepts more clearly.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            This course also helped me develop a systematic approach
+            to problem-solving by understanding the problem, selecting
+            a suitable technique, designing an algorithm, implementing
+            it, and analyzing its efficiency.
+        </p>
+
+    </section>
+
+
+    <!-- Concepts Learned -->
+    <section id="concepts-learned" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            2. Important Concepts Learned
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            During the DAA course, I learned several important algorithm
+            design techniques and concepts that helped strengthen
+            my understanding of problem-solving.
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Analysis of Algorithms:</strong>
+                Learned how to evaluate algorithm performance based
+                on input size and computational resources.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Asymptotic Notations:</strong>
+                Understood Big O, Omega, and Theta notations to
+                describe upper, lower, and tight bounds of algorithm
+                growth.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Recurrence Relations:</strong>
+                Learned how to analyze recursive algorithms and
+                understand their time complexity.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Divide and Conquer:</strong>
+                Understood how to divide complex problems into
+                smaller subproblems and combine their solutions.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Greedy Algorithms:</strong>
+                Learned how to make locally optimal choices to
+                construct solutions to optimization problems.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Dynamic Programming:</strong>
+                Understood how to solve overlapping subproblems
+                by storing and reusing previously calculated results.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Graph Algorithms:</strong>
+                Learned graph traversal and ordering techniques
+                used to solve graph-related problems.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Backtracking and Branch and Bound:</strong>
+                Understood how to explore possible solutions and
+                eliminate unnecessary search paths.
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- Practical Experience -->
+    <section id="practical-experience" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            3. Practical and Laboratory Experience
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Laboratory sessions and programming assignments provided
+            me with an opportunity to apply theoretical concepts
+            through practical implementation using C++.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            By implementing different algorithms, I learned how to
+            convert a problem statement into a logical solution,
+            write structured code, test different inputs, and verify
+            the correctness of the output.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            I also gained practical experience in identifying
+            unchanged, inserted, and deleted lines using Dynamic
+            Programming and the Longest Common Subsequence approach
+            in my open-ended experiment.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            These practical activities helped me connect theoretical
+            knowledge with real-world programming applications.
+        </p>
+
+    </section>
+
+
+    <!-- Challenges Faced -->
+    <section id="challenges" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            4. Challenges Faced During Learning
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            While learning DAA, I faced some challenges in understanding
+            mathematical analysis and applying different algorithm
+            design techniques to programming problems.
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li style="margin-bottom: 12px;">
+                Understanding time and space complexity for different
+                algorithms.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                Solving recurrence relations and analyzing recursive
+                algorithms.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                Understanding the working steps of Dynamic Programming
+                and Greedy techniques.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                Debugging C++ programs and handling different test cases.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                Selecting the most appropriate algorithm for a given
+                computational problem.
+            </li>
+
+        </ul>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            I worked through these challenges by practicing more
+            examples, tracing algorithms manually, reviewing concepts,
+            and implementing programs step by step. This improved
+            my understanding and confidence.
+        </p>
+
+    </section>
+
+
+    <!-- Skills Developed -->
+    <section id="skills-developed" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            5. Skills Developed
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The DAA course helped me develop technical and analytical
+            skills that are useful for academic learning and future
+            software development.
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Logical Thinking:</strong>
+                Improved my ability to understand problems and
+                develop step-by-step solutions.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Problem-Solving:</strong>
+                Learned to approach complex problems using
+                appropriate algorithm design techniques.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Programming Skills:</strong>
+                Improved my C++ programming knowledge through
+                practical implementation.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Analytical Skills:</strong>
+                Developed the ability to compare algorithms
+                and evaluate their efficiency.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Debugging Skills:</strong>
+                Improved my ability to identify programming
+                errors and correct them systematically.
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- Real World Applications -->
+    <section id="real-world-applications" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            6. Real-World Applications of DAA
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            One of the most interesting aspects of DAA was learning
+            how algorithmic concepts are used in real-world applications.
+            These techniques are important in developing efficient
+            software systems and solving practical problems.
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Search Engines:</strong>
+                Algorithms help retrieve relevant information
+                efficiently from large collections of data.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Navigation Systems:</strong>
+                Graph algorithms help find suitable routes
+                between different locations.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Version Control Systems:</strong>
+                LCS-based comparison techniques help identify
+                changes between different versions of files.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Data Processing:</strong>
+                Sorting and searching algorithms help organize
+                and retrieve information.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Scheduling and Optimization:</strong>
+                Greedy and optimization algorithms help allocate
+                resources and plan activities.
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- Key Takeaways -->
+    <section id="key-takeaways" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            7. Key Takeaways
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Some of the most important lessons I gained from this
+            course are:
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+            <li>Choosing the right algorithm is important for solving problems efficiently.</li>
+            <li>Correctness and efficiency are both essential in algorithm design.</li>
+            <li>Time and space complexity help compare different solutions.</li>
+            <li>Practical implementation improves understanding of theoretical concepts.</li>
+            <li>Testing and debugging are important parts of developing reliable programs.</li>
+            <li>Algorithmic thinking can be applied to many real-world problems.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Future Goals -->
+    <section id="future-goals" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            8. Future Learning Goals
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Moving forward, I aim to strengthen my understanding
+            of advanced algorithms and improve my ability to solve
+            complex programming problems.
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+            <li>Practice more algorithmic problems using C++.</li>
+            <li>Improve my understanding of advanced data structures.</li>
+            <li>Learn more optimization techniques and algorithm strategies.</li>
+            <li>Participate in coding challenges and programming competitions.</li>
+            <li>Apply algorithmic knowledge in real-world projects.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Overall Reflection -->
+    <section id="overall-reflection" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            9. Overall Reflection
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Overall, Design and Analysis of Algorithms has been
+            an important part of my learning journey. It has helped
+            me understand the importance of logical thinking,
+            algorithm selection, and performance analysis.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            I have learned that writing a program is only one part
+            of problem-solving. Understanding the problem, designing
+            a correct algorithm, analyzing its efficiency, and
+            testing the implementation are equally important.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            This course has given me a stronger foundation in
+            computer science and motivated me to continue improving
+            my programming and problem-solving abilities.
+        </p>
+
+    </section>
+
+
+    <!-- Conclusion -->
+    <section id="conclusion" style="margin-bottom: 30px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            10. Conclusion
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The Design and Analysis of Algorithms course has
+            provided me with valuable theoretical knowledge
+            and practical experience in developing efficient
+            computational solutions. It has improved my
+            problem-solving approach, programming skills,
+            and analytical thinking.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            I will continue applying the concepts learned in
+            this course to future academic activities, projects,
+            and software development challenges.
+        </p>
+
+    </section>
+
+
+    <!-- Thank You -->
+    <section id="thank-you"
+        style="text-align: center; padding: 22px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+
+        <h3 style="font-weight: bold; font-style: normal; color: #1f3a5f; margin: 0; font-size:21px;">
+            Thank You for Reading My Reflection!
+        </h3>
+
+        <p style="font-size: 14px; font-style: italic; color: #666; margin-bottom: 0; line-height:1.7;">
+            Learning Today, Improving Tomorrow.
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

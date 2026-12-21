@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skip Lists (Theory) | DAA Portfolio</title>
+<!-- Relative paths so the site works on GitHub Pages -->
+
+<script defer="" src="../../js/script.js"></script>
+<script defer="" src="../../js/title-font.js"></script>
+</head>
+<body style="box-sizing:border-box; margin:0;   line-height:1.7;   display:flex; flex-direction:column; min-height:100vh; font-family:'Segoe UI',Arial,sans-serif; font-size:16px; color:#222222; background:#f6f7f4;">
+<!-- Shared dark hero header and navigation -->
+<nav aria-label="Main navigation" data-nav="" data-style-max600="padding:10px 16px;" style="box-sizing:border-box; position:relative; z-index:5; color:#fff; background:#303030; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; align-content:space-between; justify-content:space-between; column-gap:18px;">
+<a data-style-hover="color:#ffda32;" href="../../index.html" style="box-sizing:border-box; color:#fff; text-decoration:none;   white-space:nowrap; order:1; font-weight:400; font-size:20px; letter-spacing:0;">DAA Portfolio</a>
+<button aria-controls="nav-menu" aria-expanded="false" data-nav-toggle="" data-style-max900="display:block; flex:0 0 100%; text-align:center; padding:8px 10px;" style="box-sizing:border-box; display:none; width:100%; padding:14px 20px; background:none; border:0; color:#fff; font:inherit; font-size:1.05rem; text-align:left; cursor:pointer; order:4;">Menu</button>
+<ul data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:5; background:#222; justify-content:flex-start;" data-style-open="display:flex;" id="nav-menu" style="box-sizing:border-box; list-style:none;  padding:0; max-width:none; display:flex;   order:3; width:100%; margin:0; justify-content:center; flex-wrap:wrap;">
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../index.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Home</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../introduction.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Introduction</a></li>
+<li data-dropdown="" data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative; display:flex; flex-wrap:wrap">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 0 12px 10px;" data-style-max900="width:auto; text-align:left; padding:12px 0 12px 16px; flex:1;" style="box-sizing:border-box; display:block; padding:12px 0 12px 11px; flex:1; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;" href="../self-learning.html">Self-Learning</a>
+<button aria-label="Show Self-Learning topics" aria-expanded="false" data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px 12px 5px;" data-style-max900="padding:12px 16px;" data-submenu-toggle="" style="box-sizing:border-box; display:block; padding:12px 11px 12px 5px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;"><span aria-hidden="true" style="box-sizing:border-box;">⌄</span></button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/theory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Theory</a>
+<button aria-expanded="false" aria-label="Show Theory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/masters-theorem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Master's Theorem</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/laboratory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Laboratory</a>
+<button aria-expanded="false" aria-label="Show Laboratory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../open-ended-experiment.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Open-Ended Experiment</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../learning-reflections.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Reflections</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../about-me.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">About Me</a></li>
+</ul>
+<button aria-expanded="false" aria-label="Show site search" data-search-toggle="" data-style-hover="color:#ffda32;" data-style-max900="padding:5px;" style="box-sizing:border-box; border:0; color:#fff; background:transparent; font-size:2rem; line-height:1; cursor:pointer; padding:6px 0 6px 12px; order:2;" type="button"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:block;"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+<form action="../../index.html" data-search-panel="" data-style-open="display:flex; gap:6px;" role="search" style="box-sizing:border-box; display:none; position:absolute; right:28px; top:58px; background:#fff; padding:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); border-radius:4px; z-index:70;">
+<label for="site-search-input" style="box-sizing:border-box; position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Search this portfolio</label>
+<input id="site-search-input" placeholder="Search topics..." style="box-sizing:border-box; padding:9px 10px; border:1px solid #ccd3ce; border-radius:3px; min-width:190px; font:inherit; color:#222;" type="search"/>
+<button data-style-hover="background:#10392d;" style="box-sizing:border-box; background:#174c3c; color:#fff; border:0; border-radius:3px; padding:8px 12px; cursor:pointer; font:inherit;" type="submit">Search</button>
+</form>
+</nav>
+<header data-style-max600="min-height:300px;" style="box-sizing:border-box; position:relative; min-height:400px; overflow:visible; color:#fff; font-family:'Segoe UI',Arial,sans-serif; background:#303030 url('../../assets/images/header-map.png') center top / 1600px 440px repeat;">
+<div data-title-wrap="" style="box-sizing:border-box; position:absolute; z-index:1; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; padding:0 16px; pointer-events:none;">
+<div style="box-sizing:border-box; display:inline-block; min-width:min(827px,100%); max-width:100%;">
+<h1 style="margin:0; color:#fff; font-family:PortfolioTitle,'Bahnschrift Light Condensed','Arial Narrow','Segoe UI',Arial,sans-serif; font-weight:300; font-size:clamp(34px,6.2vw,96px); line-height:1.15; text-transform:uppercase; text-wrap:balance; overflow-wrap:break-word;">Skip Lists</h1>
+<span aria-hidden="true" style="display:block; height:clamp(8px,1.1vw,15px); background:#ffda32; margin-top:10px;"></span>
+</div>
+</div>
+</header>
+
+<main style="padding: 25px;    font-family:'Segoe UI',Arial,sans-serif; color:#222222; line-height:1.7; background:#f6f7f4; font-size:16px;">
+
+    <!-- Main Heading -->
+    <h1 style="font-weight: bold; color: #1f3a5f; font-size:clamp(28px,3vw,32px);">
+        Skip Lists – Advanced Structured Data Management
+    </h1>
+
+    <!-- Introduction -->
+    <section style="padding: 25px; background-color: #f5f7fa; ">
+        <h2 style="color: #1f3a5f; font-size:24px;">1. Introduction</h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A Skip List is a probabilistic data structure used to store and
+            manage sorted data efficiently. It allows searching, insertion
+            and deletion operations to be performed quickly.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A Skip List is built using multiple levels of linked lists.
+            The bottom level contains all elements, while the higher levels
+            contain selected elements that act as shortcuts. These shortcuts
+            help skip unnecessary elements during searching.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Skip Lists provide an alternative to balanced search trees
+            such as AVL Trees and Red-Black Trees.
+        </p>
+    </section>
+
+    <!-- Definition -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            2. Definition of Skip List
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A Skip List is a layered linked-list data structure in which
+            elements are arranged in sorted order. Higher levels contain
+            fewer elements and provide faster navigation through the list.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Important characteristics:</b></p>
+
+        <ul style="font-size: 16px;">
+            <li>Elements are stored in sorted order.</li>
+            <li>It contains multiple levels of linked lists.</li>
+            <li>Higher levels act as shortcuts for searching.</li>
+            <li>Node levels are generally selected randomly.</li>
+            <li>Search, insertion and deletion have expected O(log n) time complexity.</li>
+        </ul>
+    </section>
+
+    <!-- Structure -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            3. Structure of a Skip List
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A Skip List consists of several linked-list levels. The lowest
+            level contains every element, while the higher levels contain
+            selected elements.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Example:</b></p>
+
+        <div style="padding: 20px; background-color: #f5f7fa; border: 1px solid #ddd; overflow-x: auto;">
+
+            <svg viewBox="0 0 650 250" width="100%" style="min-width: 500px; height: auto;">
+
+                <defs>
+                    <marker id="skipArrow" markerWidth="8" markerHeight="8"
+                        refX="7" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L8,3 z" fill="#1f3a5f"/>
+                    </marker>
+                </defs>
+
+                <!-- Level Labels -->
+                <g font-size="14" fill="#444" text-anchor="end">
+                    <text x="85" y="43">Level 2</text>
+                    <text x="85" y="108">Level 1</text>
+                    <text x="85" y="173">Level 0</text>
+                </g>
+
+                <!-- Horizontal Connections -->
+                <g stroke="#1f3a5f" stroke-width="2" fill="none"
+                    marker-end="url(#skipArrow)">
+                    <path d="M120 38 L260 38"/>
+                    <path d="M280 38 L420 38"/>
+
+                    <path d="M120 103 L190 103"/>
+                    <path d="M210 103 L260 103"/>
+                    <path d="M280 103 L330 103"/>
+                    <path d="M350 103 L420 103"/>
+                    <path d="M440 103 L490 103"/>
+
+                    <path d="M120 168 L190 168"/>
+                    <path d="M210 168 L260 168"/>
+                    <path d="M280 168 L330 168"/>
+                    <path d="M350 168 L420 168"/>
+                    <path d="M440 168 L490 168"/>
+                    <path d="M510 168 L560 168"/>
+                </g>
+
+                <!-- Vertical Links -->
+                <g stroke="#888" stroke-width="1.5" stroke-dasharray="4 3">
+                    <path d="M130 55 L130 86"/>
+                    <path d="M270 55 L270 86"/>
+                    <path d="M430 55 L430 86"/>
+
+                    <path d="M130 120 L130 151"/>
+                    <path d="M200 120 L200 151"/>
+                    <path d="M270 120 L270 151"/>
+                    <path d="M340 120 L340 151"/>
+                    <path d="M430 120 L430 151"/>
+                    <path d="M500 120 L500 151"/>
+                </g>
+
+                <!-- Nodes -->
+                <g fill="#1f3a5f" stroke="#16304f" stroke-width="1">
+                    <circle cx="130" cy="38" r="13"/>
+                    <circle cx="270" cy="38" r="13"/>
+                    <circle cx="430" cy="38" r="13"/>
+
+                    <circle cx="130" cy="103" r="13"/>
+                    <circle cx="200" cy="103" r="13"/>
+                    <circle cx="270" cy="103" r="13"/>
+                    <circle cx="340" cy="103" r="13"/>
+                    <circle cx="430" cy="103" r="13"/>
+                    <circle cx="500" cy="103" r="13"/>
+
+                    <circle cx="130" cy="168" r="13"/>
+                    <circle cx="200" cy="168" r="13"/>
+                    <circle cx="270" cy="168" r="13"/>
+                    <circle cx="340" cy="168" r="13"/>
+                    <circle cx="430" cy="168" r="13"/>
+                    <circle cx="500" cy="168" r="13"/>
+                    <circle cx="570" cy="168" r="13"/>
+                </g>
+
+                <!-- Node Values -->
+                <g fill="white" font-size="11" text-anchor="middle"
+                    dominant-baseline="middle">
+                    <text x="130" y="38">10</text>
+                    <text x="270" y="38">30</text>
+                    <text x="430" y="38">50</text>
+
+                    <text x="130" y="103">10</text>
+                    <text x="200" y="103">20</text>
+                    <text x="270" y="103">30</text>
+                    <text x="340" y="103">40</text>
+                    <text x="430" y="103">50</text>
+                    <text x="500" y="103">60</text>
+
+                    <text x="130" y="168">10</text>
+                    <text x="200" y="168">20</text>
+                    <text x="270" y="168">30</text>
+                    <text x="340" y="168">40</text>
+                    <text x="430" y="168">50</text>
+                    <text x="500" y="168">60</text>
+                    <text x="570" y="168">70</text>
+                </g>
+
+                <g font-size="13" fill="#555">
+                    <text x="120" y="210">All elements appear at Level 0.</text>
+                    <text x="120" y="232">Higher levels provide shortcuts.</text>
+                </g>
+
+            </svg>
+
+            <p style="font-size: 14px; color: #555; text-align: center; line-height:1.7;">
+                Simplified representation of a three-level Skip List.
+            </p>
+        </div>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Explanation:</b></p>
+
+        <ul style="font-size: 16px;">
+            <li><b>Level 0:</b> Contains all elements in sorted order.</li>
+            <li><b>Level 1:</b> Contains selected elements from Level 0.</li>
+            <li><b>Level 2:</b> Contains fewer selected elements and provides longer shortcuts.</li>
+        </ul>
+    </section>
+
+    <!-- Operations -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            4. Basic Operations of Skip List
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">4.1 Searching</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Searching is the process of finding a particular element in
+            the Skip List. The search begins at the highest level and
+            moves forward while the next element is smaller than the
+            required value. If it cannot move forward, it moves down
+            to the next level.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Steps:</b></p>
+
+        <ol style="font-size: 16px;">
+            <li>Start from the highest level at the header node.</li>
+            <li>Move forward while the next element is smaller than the target.</li>
+            <li>If the next element is equal to the target, the element is found.</li>
+            <li>Otherwise, move down one level.</li>
+            <li>Repeat until the target is found or Level 0 is exhausted.</li>
+        </ol>
+
+        <h3 style="color: #444; font-size:21px;">4.2 Insertion</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Insertion adds a new element at its correct sorted position.
+            A random level is selected for the new node, and the necessary
+            forward pointers are updated.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Steps:</b></p>
+
+        <ol style="font-size: 16px;">
+            <li>Search for the correct insertion position.</li>
+            <li>Store the previous node at each level.</li>
+            <li>Generate a random level for the new node.</li>
+            <li>Create the new node with the selected number of levels.</li>
+            <li>Update the forward pointers to insert the node.</li>
+        </ol>
+
+        <h3 style="color: #444; font-size:21px;">4.3 Deletion</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Deletion removes a specified element from the Skip List.
+            The algorithm searches for the element and updates the
+            forward pointers of the nodes that point to it.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Steps:</b></p>
+
+        <ol style="font-size: 16px;">
+            <li>Search for the element to be deleted.</li>
+            <li>Identify the previous node at each relevant level.</li>
+            <li>Update the forward pointers to bypass the deleted node.</li>
+            <li>Release the memory occupied by the deleted node.</li>
+        </ol>
+    </section>
+
+    <!-- Searching Algorithm -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            5. Searching Algorithm
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The search operation starts at the highest available level
+            and moves forward or downward until the target is found
+            or the search reaches the end of the list.
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+            <p style="font-size: 17px; font-weight: bold; line-height:1.7;">Pseudocode:</p>
+
+            <pre style="font-size: 15px; white-space: pre-wrap;">
+SEARCH(head, target)
+
+    current = head
+
+    FOR level = highestLevel DOWN TO 0
+
+        WHILE current.next[level] != NULL
+              AND current.next[level].value < target
+
+            current = current.next[level]
+
+    current = current.next[0]
+
+    IF current != NULL AND current.value = target
+        RETURN "Element Found"
+
+    ELSE
+        RETURN "Element Not Found"
+            </pre>
+        </div>
+    </section>
+
+    <!-- Insertion Algorithm -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            6. Insertion Algorithm
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The insertion algorithm first identifies the correct position
+            and then uses a randomly generated level to determine how many
+            levels the new node will occupy.
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+            <p style="font-size: 17px; font-weight: bold; line-height:1.7;">Pseudocode:</p>
+
+            <pre style="font-size: 15px; white-space: pre-wrap;">
+INSERT(head, value)
+
+    current = head
+
+    FOR level = highestLevel DOWN TO 0
+
+        WHILE current.next[level] != NULL
+              AND current.next[level].value < value
+
+            current = current.next[level]
+
+        update[level] = current
+
+    newLevel = RANDOM-LEVEL()
+
+    IF newLevel > highestLevel
+        FOR i = highestLevel + 1 TO newLevel
+            update[i] = head
+
+        highestLevel = newLevel
+
+    CREATE newNode(value, newLevel)
+
+    FOR i = 0 TO newLevel
+        newNode.next[i] = update[i].next[i]
+        update[i].next[i] = newNode
+            </pre>
+        </div>
+    </section>
+
+    <!-- Deletion Algorithm -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            7. Deletion Algorithm
+        </h2>
+
+        <div style="padding: 15px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+            <p style="font-size: 17px; font-weight: bold; line-height:1.7;">Pseudocode:</p>
+
+            <pre style="font-size: 15px; white-space: pre-wrap;">
+DELETE(head, value)
+
+    current = head
+
+    FOR level = highestLevel DOWN TO 0
+
+        WHILE current.next[level] != NULL
+              AND current.next[level].value < value
+
+            current = current.next[level]
+
+        update[level] = current
+
+    target = current.next[0]
+
+    IF target = NULL OR target.value != value
+        RETURN "Element Not Found"
+
+    FOR level = 0 TO highestLevel
+
+        IF update[level].next[level] = target
+            update[level].next[level] = target.next[level]
+
+    DELETE target
+
+    WHILE highestLevel > 0
+          AND head.next[highestLevel] = NULL
+
+        highestLevel = highestLevel - 1
+
+    RETURN "Element Deleted"
+            </pre>
+        </div>
+    </section>
+
+    <!-- Working Example -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            8. Working Example
+        </h2>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Consider the following sorted elements:
+        </p>
+
+        <p style="font-size: 16px; font-weight: bold; line-height:1.7;">
+            10, 20, 30, 40, 50
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">8.1 Searching Example</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Search for the element 40.
+        </p>
+
+        <ol style="font-size: 16px;">
+            <li>Start from the highest level.</li>
+            <li>Move forward through the available shortcut nodes.</li>
+            <li>Move down when the next node would be greater than 40.</li>
+            <li>Continue searching at the lower level.</li>
+            <li>Reach node 40 and report that the element is found.</li>
+        </ol>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            <b>Result:</b> Element 40 is found.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">8.2 Insertion Example</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Insert the element 35 into the sorted list.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Before insertion:
+        </p>
+
+        <p style="font-size: 16px; font-weight: bold; line-height:1.7;">
+            10 → 20 → 30 → 40 → 50
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            After insertion:
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; ">
+            <p style="font-size: 20px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                10 → 20 → 30 → 35 → 40 → 50
+            </p>
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The new element 35 is inserted between 30 and 40. Its level
+            is selected randomly, so it may appear at the bottom level
+            and possibly at one or more higher levels.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">8.3 Deletion Example</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Delete the element 30 from the list.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Before deletion:
+        </p>
+
+        <p style="font-size: 16px; font-weight: bold; line-height:1.7;">
+            10 → 20 → 30 → 35 → 40 → 50
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            After deletion:
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; ">
+            <p style="font-size: 20px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                10 → 20 → 35 → 40 → 50
+            </p>
+        </div>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            The node containing 30 is removed and the pointers are updated.
+        </p>
+    </section>
+
+    <!-- Randomization -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            9. Random Level Generation
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Skip Lists use randomization to decide the level of each
+            newly inserted node. This helps maintain a balanced
+            distribution of nodes across different levels without
+            requiring complex balancing operations.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            A common method uses a probability p, often p = 1/2.
+            The algorithm begins at Level 0 and repeatedly increases
+            the level while a random condition succeeds.
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+            <p style="font-size: 17px; font-weight: bold; line-height:1.7;">Pseudocode:</p>
+
+            <pre style="font-size: 15px; white-space: pre-wrap;">
+RANDOM-LEVEL()
+
+    level = 0
+
+    WHILE RANDOM() < p AND level < MAX_LEVEL
+        level = level + 1
+
+    RETURN level
+            </pre>
+        </div>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            <b>Note:</b> The random level determines the number of levels
+            occupied by a node. It is not the node's position in the list.
+        </p>
+    </section>
+
+    <!-- Complexity -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            10. Time and Space Complexity Analysis
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The performance of a Skip List depends on the random
+            distribution of nodes across its levels. With a suitable
+            random-level strategy, its main operations have logarithmic
+            expected time complexity.
+        </p>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+            <thead>
+                <tr style="background-color: #1f3a5f; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Operation</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Expected Time</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Worst-Case Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Searching</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(log n)</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(n)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Insertion</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(log n)</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(n)</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Deletion</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(log n)</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(n)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            <b>Space Complexity:</b> Expected O(n) space, assuming a
+            fixed promotion probability such as p = 1/2 and a suitable
+            maximum level.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The worst-case time complexity can become O(n) if the random
+            level distribution is unfavorable. The expected logarithmic
+            performance is the main advantage of Skip Lists.
+        </p>
+    </section>
+
+    <!-- Comparison -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            11. Comparison Between Skip List and Balanced Search Tree
+        </h2>
+
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+                <thead>
+                    <tr style="background-color: #1f3a5f; color: white;">
+                        <th style="padding: 12px; border: 1px solid #ddd;">Feature</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Skip List</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Balanced Search Tree</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #f5f7fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;">Structure</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Multiple linked-list levels</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Tree structure</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Balancing</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Randomized</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Uses balancing rules</td>
+                    </tr>
+                    <tr style="background-color: #f5f7fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;">Expected Search</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">O(log n)</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">O(log n)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Worst-Case Search</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">O(n)</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">O(log n) for a balanced tree</td>
+                    </tr>
+                    <tr style="background-color: #f5f7fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;">Implementation</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Relatively simple</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">More complex balancing logic</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Applications -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            12. Applications of Skip Lists
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li><b>Database Systems:</b> Efficiently managing sorted records and indexes.</li>
+            <li><b>Memory Management:</b> Organizing data in sorted structures.</li>
+            <li><b>Distributed Systems:</b> Supporting efficient ordered data operations.</li>
+            <li><b>In-Memory Storage:</b> Maintaining sorted key-value collections.</li>
+            <li><b>Search Operations:</b> Quickly locating elements in ordered data.</li>
+        </ul>
+    </section>
+
+    <!-- Advantages -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            13. Advantages
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>Simple to understand and implement compared with many balanced trees.</li>
+            <li>Provides expected O(log n) search, insertion and deletion.</li>
+            <li>Maintains elements in sorted order.</li>
+            <li>Does not require complex tree rotations.</li>
+            <li>Supports efficient ordered traversal.</li>
+        </ul>
+    </section>
+
+    <!-- Limitations -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            14. Limitations
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>Performance depends on random level generation.</li>
+            <li>Worst-case search, insertion and deletion can take O(n) time.</li>
+            <li>Multiple forward pointers require additional memory.</li>
+            <li>Randomized structures may be less predictable than deterministic balanced trees.</li>
+        </ul>
+    </section>
+
+    <!-- Conclusion -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            15. Conclusion
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Skip Lists are efficient probabilistic data structures used
+            for managing sorted data. They use multiple linked-list levels
+            to reduce the number of elements examined during searching.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Their expected O(log n) time complexity for searching,
+            insertion and deletion makes them a useful alternative
+            to balanced search trees. They are widely used in applications
+            that require efficient ordered data management.
+        </p>
+    </section>
+
+    <!-- References -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            16. References
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>William Pugh, "Skip Lists: A Probabilistic Alternative to Balanced Trees."</li>
+            <li>Introduction to Algorithms – Thomas H. Cormen et al.</li>
+            <li>Fundamentals of Computer Algorithms – Ellis Horowitz and Sartaj Sahni.</li>
+            <li>Design and Analysis of Algorithms – Course learning materials.</li>
+        </ul>
+    </section>
+
+    <!-- Closing -->
+    <section style="margin-top: 30px; padding: 20px; background-color: #f5f7fa; text-align: center; border-radius: 5px;">
+        <h2 style="color: #1f3a5f; font-size:24px;">
+            End of Topic
+        </h2>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Thank you for exploring Skip Lists.
+        </p>
+
+        <p style="font-size: 14px; font-style: italic; color: #555; line-height:1.7;">
+            Design and Analysis of Algorithms – Learning Portfolio
+        </p>
+    </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Topological Sorting (Theory) | DAA Portfolio</title>
+<!-- Relative paths so the site works on GitHub Pages -->
+
+<script defer="" src="../../js/script.js"></script>
+<script defer="" src="../../js/title-font.js"></script>
+</head>
+<body style="box-sizing:border-box; margin:0;   line-height:1.7;   display:flex; flex-direction:column; min-height:100vh; font-family:'Segoe UI',Arial,sans-serif; font-size:16px; color:#222222; background:#f6f7f4;">
+<!-- Shared dark hero header and navigation -->
+<nav aria-label="Main navigation" data-nav="" data-style-max600="padding:10px 16px;" style="box-sizing:border-box; position:relative; z-index:5; color:#fff; background:#303030; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; align-content:space-between; justify-content:space-between; column-gap:18px;">
+<a data-style-hover="color:#ffda32;" href="../../index.html" style="box-sizing:border-box; color:#fff; text-decoration:none;   white-space:nowrap; order:1; font-weight:400; font-size:20px; letter-spacing:0;">DAA Portfolio</a>
+<button aria-controls="nav-menu" aria-expanded="false" data-nav-toggle="" data-style-max900="display:block; flex:0 0 100%; text-align:center; padding:8px 10px;" style="box-sizing:border-box; display:none; width:100%; padding:14px 20px; background:none; border:0; color:#fff; font:inherit; font-size:1.05rem; text-align:left; cursor:pointer; order:4;">Menu</button>
+<ul data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:5; background:#222; justify-content:flex-start;" data-style-open="display:flex;" id="nav-menu" style="box-sizing:border-box; list-style:none;  padding:0; max-width:none; display:flex;   order:3; width:100%; margin:0; justify-content:center; flex-wrap:wrap;">
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../index.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Home</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../introduction.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Introduction</a></li>
+<li data-dropdown="" data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative; display:flex; flex-wrap:wrap">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 0 12px 10px;" data-style-max900="width:auto; text-align:left; padding:12px 0 12px 16px; flex:1;" style="box-sizing:border-box; display:block; padding:12px 0 12px 11px; flex:1; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;" href="../self-learning.html">Self-Learning</a>
+<button aria-label="Show Self-Learning topics" aria-expanded="false" data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px 12px 5px;" data-style-max900="padding:12px 16px;" data-submenu-toggle="" style="box-sizing:border-box; display:block; padding:12px 11px 12px 5px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;"><span aria-hidden="true" style="box-sizing:border-box;">⌄</span></button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/theory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Theory</a>
+<button aria-expanded="false" aria-label="Show Theory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/masters-theorem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Master's Theorem</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/laboratory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Laboratory</a>
+<button aria-expanded="false" aria-label="Show Laboratory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../open-ended-experiment.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Open-Ended Experiment</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../learning-reflections.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Reflections</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../about-me.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">About Me</a></li>
+</ul>
+<button aria-expanded="false" aria-label="Show site search" data-search-toggle="" data-style-hover="color:#ffda32;" data-style-max900="padding:5px;" style="box-sizing:border-box; border:0; color:#fff; background:transparent; font-size:2rem; line-height:1; cursor:pointer; padding:6px 0 6px 12px; order:2;" type="button"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:block;"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+<form action="../../index.html" data-search-panel="" data-style-open="display:flex; gap:6px;" role="search" style="box-sizing:border-box; display:none; position:absolute; right:28px; top:58px; background:#fff; padding:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); border-radius:4px; z-index:70;">
+<label for="site-search-input" style="box-sizing:border-box; position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Search this portfolio</label>
+<input id="site-search-input" placeholder="Search topics..." style="box-sizing:border-box; padding:9px 10px; border:1px solid #ccd3ce; border-radius:3px; min-width:190px; font:inherit; color:#222;" type="search"/>
+<button data-style-hover="background:#10392d;" style="box-sizing:border-box; background:#174c3c; color:#fff; border:0; border-radius:3px; padding:8px 12px; cursor:pointer; font:inherit;" type="submit">Search</button>
+</form>
+</nav>
+<header data-style-max600="min-height:300px;" style="box-sizing:border-box; position:relative; min-height:400px; overflow:visible; color:#fff; font-family:'Segoe UI',Arial,sans-serif; background:#303030 url('../../assets/images/header-map.png') center top / 1600px 440px repeat;">
+<div data-title-wrap="" style="box-sizing:border-box; position:absolute; z-index:1; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; padding:0 16px; pointer-events:none;">
+<div style="box-sizing:border-box; display:inline-block; min-width:min(827px,100%); max-width:100%;">
+<h1 style="margin:0; color:#fff; font-family:PortfolioTitle,'Bahnschrift Light Condensed','Arial Narrow','Segoe UI',Arial,sans-serif; font-weight:300; font-size:clamp(34px,6.2vw,96px); line-height:1.15; text-transform:uppercase; text-wrap:balance; overflow-wrap:break-word;">Topological Sorting using<br style="box-sizing:border-box;"/> DFS</h1>
+<span aria-hidden="true" style="display:block; height:clamp(8px,1.1vw,15px); background:#ffda32; margin-top:10px;"></span>
+</div>
+</div>
+</header>
+
+<main style="padding: 25px;    font-family:'Segoe UI',Arial,sans-serif; color:#222222; line-height:1.7; background:#f6f7f4; font-size:16px;">
+
+    <!-- Main Heading -->
+    <h1 style="font-weight: bold; color: #1f3a5f; font-size:clamp(28px,3vw,32px);">
+        Topological Sorting Using DFS
+    </h1>
+
+    <!-- Introduction -->
+    <section style="padding: 25px; background-color: #f5f7fa; ">
+        <h2 style="color: #1f3a5f; font-size:24px;">1. Introduction</h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Topological sorting is an important graph algorithm used to arrange
+            the vertices of a directed graph in a linear order. It ensures
+            that every vertex appears before all vertices that depend on it.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            It is commonly used in task scheduling, course prerequisite
+            management, project planning and dependency resolution.
+            Depth First Search (DFS) provides an efficient method for
+            finding a topological ordering.
+        </p>
+    </section>
+
+    <!-- Definition -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            2. Definition of Topological Sorting
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Topological sorting is a linear ordering of the vertices of a
+            Directed Acyclic Graph (DAG) such that for every directed edge
+            u → v, vertex u appears before vertex v in the ordering.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Important points:</b></p>
+
+        <ul style="font-size: 16px;">
+            <li>It is applicable only to Directed Acyclic Graphs (DAGs).</li>
+            <li>It follows the dependency order between vertices.</li>
+            <li>A graph may have more than one valid topological ordering.</li>
+            <li>A directed graph containing a cycle cannot have a topological ordering.</li>
+        </ul>
+    </section>
+
+    <!-- Graph -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            3. Directed Acyclic Graph (DAG)
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A Directed Acyclic Graph (DAG) is a directed graph that does not
+            contain any directed cycle. Topological sorting is possible
+            only when the graph is a DAG.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Example:</b></p>
+
+        <div style="padding: 20px; background-color: #f5f7fa; border: 1px solid #ddd; text-align: center;">
+
+            <svg viewBox="0 0 500 230" width="100%" style="max-width: 500px; height: auto;">
+
+                <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10"
+                        refX="8" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#1f3a5f"/>
+                    </marker>
+                </defs>
+
+                <!-- Edges -->
+                <g stroke="#1f3a5f" stroke-width="2" fill="none"
+                    marker-end="url(#arrow)">
+                    <path d="M95 110 L190 55"/>
+                    <path d="M95 120 L190 175"/>
+                    <path d="M225 55 L320 110"/>
+                    <path d="M225 175 L320 120"/>
+                    <path d="M355 110 L425 110"/>
+                </g>
+
+                <!-- Nodes -->
+                <g fill="#1f3a5f" stroke="#16304f" stroke-width="1.5">
+                    <circle cx="75" cy="115" r="22"/>
+                    <circle cx="210" cy="45" r="22"/>
+                    <circle cx="210" cy="185" r="22"/>
+                    <circle cx="340" cy="115" r="22"/>
+                    <circle cx="445" cy="115" r="22"/>
+                </g>
+
+                <!-- Labels -->
+                <g fill="white" font-size="16" text-anchor="middle"
+                    dominant-baseline="middle" font-weight="bold">
+                    <text x="75" y="115">A</text>
+                    <text x="210" y="45">B</text>
+                    <text x="210" y="185">C</text>
+                    <text x="340" y="115">D</text>
+                    <text x="445" y="115">E</text>
+                </g>
+
+            </svg>
+
+            <p style="font-size: 14px; color: #555; line-height:1.7;">
+                Example of a Directed Acyclic Graph (DAG).
+            </p>
+        </div>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Directed edges:
+        </p>
+
+        <ul style="font-size: 16px;">
+            <li>A → B</li>
+            <li>A → C</li>
+            <li>B → D</li>
+            <li>C → D</li>
+            <li>D → E</li>
+        </ul>
+    </section>
+
+    <!-- DFS -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            4. Depth First Search (DFS)
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">4.1 Meaning of DFS</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Depth First Search is a graph traversal technique that explores
+            as far as possible along one path before backtracking to explore
+            other paths.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>DFS follows these steps:</b></p>
+
+        <ol style="font-size: 16px;">
+            <li>Start from an unvisited vertex.</li>
+            <li>Mark the current vertex as visited.</li>
+            <li>Visit an unvisited adjacent vertex.</li>
+            <li>Continue exploring deeper vertices.</li>
+            <li>When no unvisited adjacent vertex remains, backtrack.</li>
+        </ol>
+
+        <h3 style="color: #444; font-size:21px;">4.2 Role of DFS in Topological Sorting</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            In DFS-based topological sorting, a vertex is added to a stack
+            only after all its adjacent vertices have been completely
+            explored. This is called the finishing time of a vertex.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            After DFS finishes, the vertices are popped from the stack
+            to obtain the topological ordering.
+        </p>
+    </section>
+
+    <!-- Algorithm -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            5. Algorithm for Topological Sorting Using DFS
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">5.1 Steps of the Algorithm</h3>
+
+        <ol style="font-size: 16px;">
+            <li>Initialize all vertices as unvisited.</li>
+            <li>Create an empty stack.</li>
+            <li>Select an unvisited vertex.</li>
+            <li>Perform DFS from that vertex.</li>
+            <li>After visiting all adjacent vertices, push the current vertex onto the stack.</li>
+            <li>Repeat DFS for every remaining unvisited vertex.</li>
+            <li>Pop all vertices from the stack to get the topological order.</li>
+        </ol>
+
+        <h3 style="color: #444; font-size:21px;">5.2 Pseudocode</h3>
+
+        <div style="padding: 15px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+            <pre style="font-size: 15px; white-space: pre-wrap;">
+TOPOLOGICAL-SORT(G)
+
+    Create an empty stack S
+
+    Mark all vertices as unvisited
+
+    FOR each vertex u in G
+        IF u is unvisited
+            DFS(u)
+
+    WHILE S is not empty
+        PRINT POP(S)
+
+
+DFS(u)
+
+    Mark u as visited
+
+    FOR each adjacent vertex v of u
+        IF v is unvisited
+            DFS(v)
+
+    PUSH u onto S
+            </pre>
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            <b>Note:</b> This basic pseudocode assumes the graph is a DAG.
+            A cycle-detection mechanism can be added to identify invalid
+            input graphs.
+        </p>
+    </section>
+
+    <!-- Working Example -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            6. Working Example
+        </h2>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Consider the following directed graph:
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Vertices = {A, B, C, D, E}
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Edges = {A → B, A → C, B → D, C → D, D → E}
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">6.1 DFS Traversal</h3>
+
+        <ol style="font-size: 16px;">
+            <li>Start DFS from vertex A.</li>
+            <li>Visit B from A.</li>
+            <li>Visit D from B.</li>
+            <li>Visit E from D.</li>
+            <li>E has no unvisited adjacent vertex, so push E.</li>
+            <li>Backtrack and push D.</li>
+            <li>Backtrack and push B.</li>
+            <li>Visit C from A. D is already visited, so push C.</li>
+            <li>Finally, push A.</li>
+        </ol>
+
+        <h3 style="color: #444; font-size:21px;">6.2 Stack Formation</h3>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+            <thead>
+                <tr style="background-color: #1f3a5f; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Step</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Operation</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Stack (Bottom to Top)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">1</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Push E</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">E</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">2</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Push D</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">E, D</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">3</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Push B</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">E, D, B</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">4</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Push C</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">E, D, B, C</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">5</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Push A</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">E, D, B, C, A</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="color: #444; font-size:21px;">6.3 Final Topological Ordering</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Pop the elements from the stack:
+        </p>
+
+        <div style="padding: 18px; background-color: #f5f7fa; text-align: center;">
+            <p style="font-size: 21px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                A → C → B → D → E
+            </p>
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            This is one valid topological ordering. Another valid ordering
+            is A → B → C → D → E. Both satisfy the dependency conditions.
+        </p>
+    </section>
+
+    <!-- Cycle Detection -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            7. Cycle Detection
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Topological sorting is possible only when the directed graph
+            contains no cycle. If a directed cycle exists, no valid
+            topological ordering can be produced.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            DFS can detect a cycle using three states:
+        </p>
+
+        <ul style="font-size: 16px;">
+            <li><b>0 – Unvisited:</b> The vertex has not been explored.</li>
+            <li><b>1 – Visiting:</b> The vertex is currently in the DFS recursion path.</li>
+            <li><b>2 – Visited:</b> The vertex and all its descendants have been processed.</li>
+        </ul>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            If DFS encounters an edge to a vertex that is currently in the
+            visiting state, a directed cycle exists. The graph is therefore
+            not a DAG and topological sorting is not possible.
+        </p>
+    </section>
+
+    <!-- Complexity -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            8. Time and Space Complexity Analysis
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            DFS visits every vertex and examines every directed edge
+            once when using an adjacency-list representation.
+        </p>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+            <thead>
+                <tr style="background-color: #1f3a5f; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Complexity</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Value</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Explanation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Time Complexity</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(V + E)</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Every vertex and edge is processed once.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Space Complexity</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">O(V)</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Visited states, stack and DFS recursion stack.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            <b>Where:</b>
+        </p>
+
+        <ul style="font-size: 16px;">
+            <li>V = Number of vertices.</li>
+            <li>E = Number of edges.</li>
+        </ul>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The complexity assumes an adjacency-list representation.
+            An adjacency matrix may require O(V²) time to examine all
+            possible edges.
+        </p>
+    </section>
+
+    <!-- Applications -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            9. Applications of Topological Sorting
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li><b>Task Scheduling:</b> Arranging tasks according to dependencies.</li>
+            <li><b>Course Planning:</b> Completing prerequisite subjects before advanced subjects.</li>
+            <li><b>Project Management:</b> Determining the correct execution order of activities.</li>
+            <li><b>Software Development:</b> Resolving dependencies between software modules.</li>
+            <li><b>Build Systems:</b> Compiling dependent files in the correct order.</li>
+            <li><b>Database Systems:</b> Managing dependency relationships between operations.</li>
+        </ul>
+    </section>
+
+    <!-- Advantages -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            10. Advantages
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>Efficiently processes dependency relationships.</li>
+            <li>Works in linear time O(V + E) using adjacency lists.</li>
+            <li>Helps identify valid task execution orders.</li>
+            <li>DFS provides a simple recursive implementation.</li>
+            <li>Can be extended to detect cycles in directed graphs.</li>
+        </ul>
+    </section>
+
+    <!-- Limitations -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            11. Limitations
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>It is applicable only to directed acyclic graphs.</li>
+            <li>A graph with a directed cycle cannot be topologically sorted.</li>
+            <li>Multiple valid topological orderings may exist.</li>
+            <li>Recursive DFS may cause stack overflow for very deep graphs.</li>
+        </ul>
+    </section>
+
+    <!-- Conclusion -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            12. Conclusion
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Topological sorting using DFS is an important graph algorithm
+            that arranges vertices according to their dependency relationships.
+            It works by exploring vertices using Depth First Search and
+            placing each vertex into a stack after all its adjacent vertices
+            have been processed.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            With a time complexity of O(V + E), it is efficient for
+            processing large directed acyclic graphs. It is widely used
+            in scheduling, project planning and dependency management.
+        </p>
+    </section>
+
+    <!-- References -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            13. References
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>Introduction to Algorithms – Thomas H. Cormen et al.</li>
+            <li>Fundamentals of Computer Algorithms – Ellis Horowitz and Sartaj Sahni.</li>
+            <li>Design and Analysis of Algorithms – Course learning materials.</li>
+        </ul>
+    </section>
+
+    <!-- Closing -->
+    <section style="margin-top: 30px; padding: 20px; background-color: #f5f7fa; text-align: center; border-radius: 5px;">
+        <h2 style="color: #1f3a5f; font-size:24px;">
+            End of Topic
+        </h2>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Thank you for exploring Topological Sorting Using DFS.
+        </p>
+
+        <p style="font-size: 14px; font-style: italic; color: #555; line-height:1.7;">
+            Design and Analysis of Algorithms – Learning Portfolio
+        </p>
+    </section>
+
+</main>
+</body>
+</html>

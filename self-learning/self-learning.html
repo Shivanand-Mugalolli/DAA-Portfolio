@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth">
+
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Self-Learning | DAA Portfolio</title>
+
+<!-- Relative paths so the site works on GitHub Pages -->
+<script defer src="../js/script.js"></script>
+<script defer src="../js/title-font.js"></script>
+</head>
+
+<body style="box-sizing:border-box; margin:0; line-height:1.7; display:flex; flex-direction:column; min-height:100vh; font-family:'Segoe UI',Arial,sans-serif; font-size:16px; color:#222222; background:#f6f7f4;">
+
+<!-- ================= NAVIGATION BAR ================= -->
+
+<nav aria-label="Main navigation"
+data-nav=""
+data-style-max600="padding:10px 16px;"
+style="box-sizing:border-box; position:relative; z-index:5; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:18px; background:#303030;">
+
+<a data-style-hover="color:#ffda32;"
+href="../index.html"
+style="box-sizing:border-box; color:#fff; text-decoration:none; white-space:nowrap; order:1; font-weight:400; font-size:20px; letter-spacing:0;">
+DAA Portfolio
+</a>
+
+<button aria-controls="nav-menu"
+aria-expanded="false"
+data-nav-toggle=""
+data-style-max900="display:block; flex:0 0 100%; text-align:center; padding:8px 10px;"
+style="box-sizing:border-box; display:none; width:100%; padding:14px 20px; background:none; border:0; color:#fff; font:inherit; font-size:1.05rem; text-align:left; cursor:pointer; order:4;">
+Menu
+</button>
+
+<ul data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:5; background:#222; justify-content:flex-start;"
+data-style-open="display:flex;"
+id="nav-menu"
+style="box-sizing:border-box; list-style:none; padding:0; max-width:none; display:flex; order:3; width:100%; margin:0; justify-content:center; flex-wrap:wrap;">
+
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;"
+data-style-max1050="padding:12px 10px;"
+data-style-max900="width:100%; text-align:left; padding:12px 16px;"
+href="../index.html"
+style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">
+Home
+</a>
+</li>
+
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;"
+data-style-max1050="padding:12px 10px;"
+data-style-max900="width:100%; text-align:left; padding:12px 16px;"
+href="../introduction.html"
+style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">
+Introduction
+</a>
+</li>
+
+<!-- Self-Learning Dropdown -->
+<li data-dropdown="" data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative">
+
+<button aria-expanded="false"
+data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;"
+data-style-max1050="padding:12px 10px;"
+data-style-max900="width:100%; text-align:left; padding:12px 16px;"
+data-submenu-toggle=""
+style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">
+Self-Learning <span aria-hidden="true">⌄</span>
+</button>
+
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;"
+data-style-open="display:block;"
+data-submenu=""
+style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+
+<!-- Theory -->
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;"
+data-style-max900="width:100%; padding-left:32px;"
+href="theory/index.html"
+style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">
+Theory
+</a>
+
+<button aria-expanded="false" aria-label="Show Theory topics"
+data-style-hover="background:#f1f5ef;"
+data-submenu-toggle=""
+style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">
+⌄
+</button>
+
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;"
+data-style-open="display:block;"
+data-submenu=""
+style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="theory/masters-theorem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Master's Theorem</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="theory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Strassen's Matrix Multiplication</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="theory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Generating Combinatorial Objects</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="theory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Topological Sorting</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="theory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Skip Lists</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="theory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Boyer-Moore Pattern Matching</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="theory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Travelling Salesperson Problem</a></li>
+
+</ul>
+</li>
+
+<!-- Laboratory -->
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;"
+data-style-max900="width:100%; padding-left:32px;"
+href="laboratory/index.html"
+style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec; flex:1;">
+Laboratory
+</a>
+
+<button aria-expanded="false" aria-label="Show Laboratory topics"
+data-style-hover="background:#f1f5ef;"
+data-submenu-toggle=""
+style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">
+⌄
+</button>
+
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;"
+data-style-open="display:block;"
+data-submenu=""
+style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="laboratory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Strassen's Matrix Multiplication</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="laboratory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Generating Combinatorial Objects</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="laboratory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Topological Sorting</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="laboratory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Skip Lists</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="laboratory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Boyer-Moore Pattern Matching</a></li>
+
+<li><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="laboratory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; border-top:1px solid #edf0ec;">Travelling Salesperson Problem</a></li>
+
+</ul>
+</li>
+</ul>
+</li>
+
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;"
+data-style-max1050="padding:12px 10px;"
+data-style-max900="width:100%; text-align:left; padding:12px 16px;"
+href="../open-ended-experiment.html"
+style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">
+Open-Ended Experiment
+</a>
+</li>
+
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;"
+data-style-max1050="padding:12px 10px;"
+data-style-max900="width:100%; text-align:left; padding:12px 16px;"
+href="../learning-reflections.html"
+style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">
+Reflections
+</a>
+</li>
+
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;"
+data-style-max1050="padding:12px 10px;"
+data-style-max900="width:100%; text-align:left; padding:12px 16px;"
+href="../about-me.html"
+style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">
+About Me
+</a>
+</li>
+
+</ul>
+
+<!-- Search Button -->
+<button aria-expanded="false"
+aria-label="Show site search"
+data-search-toggle=""
+data-style-hover="color:#ffda32;"
+data-style-max900="padding:5px;"
+style="box-sizing:border-box; border:0; color:#fff; background:transparent; font-size:2rem; line-height:1; cursor:pointer; padding:6px 0 6px 12px; order:2;"
+type="button">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:block;">
+<circle cx="10" cy="10" r="6.5"/>
+<path d="M15 15l6 6"/>
+</svg>
+</button>
+
+<!-- Search Form -->
+<form action="../index.html"
+data-search-panel=""
+data-style-open="display:flex; gap:6px;"
+role="search"
+style="box-sizing:border-box; display:none; position:absolute; right:28px; top:58px; background:#fff; padding:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); border-radius:4px; z-index:70;">
+
+<label for="site-search-input" style="box-sizing:border-box; position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">
+Search this portfolio
+</label>
+
+<input id="site-search-input"
+placeholder="Search topics..."
+style="box-sizing:border-box; padding:9px 10px; border:1px solid #ccd3ce; border-radius:3px; min-width:190px; font:inherit; color:#222;"
+type="search"/>
+
+<button data-style-hover="background:#10392d;"
+style="box-sizing:border-box; background:#174c3c; color:#fff; border:0; border-radius:3px; padding:8px 12px; cursor:pointer; font:inherit;"
+type="submit">
+Search
+</button>
+</form>
+
+</nav>
+
+<!-- ================= DARK HERO HEADER ================= -->
+
+<header style="box-sizing:border-box; position:relative; min-height:400px; overflow:visible; color:#fff; font-family:'Segoe UI',Arial,sans-serif; background:#303030 url('../assets/images/header-map.png') center top / 1600px 440px repeat;">
+
+<div data-title-wrap=""
+style="box-sizing:border-box; position:absolute; z-index:1; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; padding:0 16px; pointer-events:none;">
+
+<div style="box-sizing:border-box; display:inline-block; min-width:min(827px,100%); max-width:100%;">
+
+<h1 style="margin:0; color:#fff; font-family:PortfolioTitle,'Bahnschrift Light Condensed','Arial Narrow','Segoe UI',Arial,sans-serif; font-weight:300; font-size:clamp(34px,6.2vw,96px); line-height:1.15; text-transform:uppercase; text-wrap:balance; overflow-wrap:break-word;">
+Self Learning
+</h1>
+
+<span aria-hidden="true"
+style="display:block; height:clamp(8px,1.1vw,15px); background:#ffda32; margin-top:10px;">
+</span>
+
+</div>
+</div>
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main style="max-width:1100px; margin:25px auto; padding:0 20px; font-family:'Segoe UI',Arial,sans-serif; color:#222222; line-height:1.7; background:#f6f7f4; font-size:16px;">
+
+<section style="background:#fff; border:1px solid #d9dde3; border-radius:8px; padding:25px; margin:18px 0; box-shadow:0 3px 10px rgba(0,0,0,0.05);">
+
+<h2 style="color:#174c3c; border-bottom:2px solid #174c3c; padding-bottom:8px; font-size:24px;">
+Self-Learning
+</h2>
+
+<p style="line-height:1.7;">
+Select a section below to explore the theory topics and laboratory experiments of Design and Analysis of Algorithms.
+</p>
+
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+
+<a href="theory/index.html"
+style="display:block; text-align:center; background:#174c3c; color:white; text-decoration:none; padding:12px; border-radius:5px; font-weight:bold;">
+Theory
+</a>
+
+<a href="laboratory/index.html"
+style="display:block; text-align:center; background:#174c3c; color:white; text-decoration:none; padding:12px; border-radius:5px; font-weight:bold;">
+Laboratory
+</a>
+
+</div>
+</section>
+</main>
+</body>
+</html>

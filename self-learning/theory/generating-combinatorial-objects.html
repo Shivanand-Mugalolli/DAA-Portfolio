@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Generating Combinatorial Objects (Theory) | DAA Portfolio</title>
+<!-- Relative paths so the site works on GitHub Pages -->
+
+<script defer="" src="../../js/script.js"></script>
+<script defer="" src="../../js/title-font.js"></script>
+</head>
+<body style="box-sizing:border-box; margin:0;   line-height:1.7;   display:flex; flex-direction:column; min-height:100vh; font-family:'Segoe UI',Arial,sans-serif; font-size:16px; color:#222222; background:#f6f7f4;">
+<!-- Shared dark hero header and navigation -->
+<nav aria-label="Main navigation" data-nav="" data-style-max600="padding:10px 16px;" style="box-sizing:border-box; position:relative; z-index:5; color:#fff; background:#303030; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; align-content:space-between; justify-content:space-between; column-gap:18px;">
+<a data-style-hover="color:#ffda32;" href="../../index.html" style="box-sizing:border-box; color:#fff; text-decoration:none;   white-space:nowrap; order:1; font-weight:400; font-size:20px; letter-spacing:0;">DAA Portfolio</a>
+<button aria-controls="nav-menu" aria-expanded="false" data-nav-toggle="" data-style-max900="display:block; flex:0 0 100%; text-align:center; padding:8px 10px;" style="box-sizing:border-box; display:none; width:100%; padding:14px 20px; background:none; border:0; color:#fff; font:inherit; font-size:1.05rem; text-align:left; cursor:pointer; order:4;">Menu</button>
+<ul data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:5; background:#222; justify-content:flex-start;" data-style-open="display:flex;" id="nav-menu" style="box-sizing:border-box; list-style:none;  padding:0; max-width:none; display:flex;   order:3; width:100%; margin:0; justify-content:center; flex-wrap:wrap;">
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../index.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Home</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../introduction.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Introduction</a></li>
+<li data-dropdown="" data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative; display:flex; flex-wrap:wrap">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 0 12px 10px;" data-style-max900="width:auto; text-align:left; padding:12px 0 12px 16px; flex:1;" style="box-sizing:border-box; display:block; padding:12px 0 12px 11px; flex:1; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;" href="../self-learning.html">Self-Learning</a>
+<button aria-label="Show Self-Learning topics" aria-expanded="false" data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px 12px 5px;" data-style-max900="padding:12px 16px;" data-submenu-toggle="" style="box-sizing:border-box; display:block; padding:12px 11px 12px 5px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;"><span aria-hidden="true" style="box-sizing:border-box;">⌄</span></button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/theory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Theory</a>
+<button aria-expanded="false" aria-label="Show Theory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/masters-theorem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Master's Theorem</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/laboratory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Laboratory</a>
+<button aria-expanded="false" aria-label="Show Laboratory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../open-ended-experiment.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Open-Ended Experiment</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../learning-reflections.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Reflections</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../about-me.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">About Me</a></li>
+</ul>
+<button aria-expanded="false" aria-label="Show site search" data-search-toggle="" data-style-hover="color:#ffda32;" data-style-max900="padding:5px;" style="box-sizing:border-box; border:0; color:#fff; background:transparent; font-size:2rem; line-height:1; cursor:pointer; padding:6px 0 6px 12px; order:2;" type="button"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:block;"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+<form action="../../index.html" data-search-panel="" data-style-open="display:flex; gap:6px;" role="search" style="box-sizing:border-box; display:none; position:absolute; right:28px; top:58px; background:#fff; padding:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); border-radius:4px; z-index:70;">
+<label for="site-search-input" style="box-sizing:border-box; position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Search this portfolio</label>
+<input id="site-search-input" placeholder="Search topics..." style="box-sizing:border-box; padding:9px 10px; border:1px solid #ccd3ce; border-radius:3px; min-width:190px; font:inherit; color:#222;" type="search"/>
+<button data-style-hover="background:#10392d;" style="box-sizing:border-box; background:#174c3c; color:#fff; border:0; border-radius:3px; padding:8px 12px; cursor:pointer; font:inherit;" type="submit">Search</button>
+</form>
+</nav>
+<header data-style-max600="min-height:300px;" style="box-sizing:border-box; position:relative; min-height:400px; overflow:visible; color:#fff; font-family:'Segoe UI',Arial,sans-serif; background:#303030 url('../../assets/images/header-map.png') center top / 1600px 440px repeat;">
+<div data-title-wrap="" style="box-sizing:border-box; position:absolute; z-index:1; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; padding:0 16px; pointer-events:none;">
+<div style="box-sizing:border-box; display:inline-block; min-width:min(827px,100%); max-width:100%;">
+<h1 style="margin:0; color:#fff; font-family:PortfolioTitle,'Bahnschrift Light Condensed','Arial Narrow','Segoe UI',Arial,sans-serif; font-weight:300; font-size:clamp(34px,6.2vw,96px); line-height:1.15; text-transform:uppercase; text-wrap:balance; overflow-wrap:break-word;">Generating Combinatorial <br style="box-sizing:border-box;"/>Objects</h1>
+<span aria-hidden="true" style="display:block; height:clamp(8px,1.1vw,15px); background:#ffda32; margin-top:10px;"></span>
+</div>
+</div>
+</header>
+
+<main style="padding: 25px;    font-family:'Segoe UI',Arial,sans-serif; color:#222222; line-height:1.7; background:#f6f7f4; font-size:16px;">
+
+    <!-- Main Heading -->
+    <h1 style="font-weight: bold; color: #1f3a5f; font-size:clamp(28px,3vw,32px);">
+        Generating Combinatorial Objects
+    </h1>
+
+    <!-- Introduction -->
+    <section style="padding: 25px; background-color: #f5f7fa; ">
+        <h2 style="color: #1f3a5f; font-size:24px;">1. Introduction</h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Combinatorial objects are mathematical structures formed by arranging
+            or selecting elements from a given set. Generating combinatorial
+            objects means systematically producing all possible arrangements
+            or selections that satisfy specific conditions.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            In Design and Analysis of Algorithms, combinatorial generation is
+            important because many problems require finding all possible
+            arrangements, selections, or subsets of a collection of elements.
+        </p>
+    </section>
+
+    <!-- Definition -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            2. Definition of Combinatorial Objects
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A combinatorial object is a structure obtained by arranging,
+            selecting, or grouping elements from a finite set according
+            to certain rules.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">The three common types are:</p>
+
+        <ul style="font-size: 16px;">
+            <li><b>Permutations:</b> Arrangements of elements where order matters.</li>
+            <li><b>Combinations:</b> Selections of elements where order does not matter.</li>
+            <li><b>Subsets:</b> All possible groups of elements from a given set.</li>
+        </ul>
+    </section>
+
+    <!-- Permutations -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            3. Generating Permutations
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">3.1 Meaning of Permutation</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A permutation is an arrangement of elements in a particular order.
+            In permutations, the order of elements is important.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Example:</b></p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Consider the set {A, B, C}. Its permutations are:
+        </p>
+
+        <ul style="font-size: 16px;">
+            <li>ABC</li>
+            <li>ACB</li>
+            <li>BAC</li>
+            <li>BCA</li>
+            <li>CAB</li>
+            <li>CBA</li>
+        </ul>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Total permutations = 3! = 3 × 2 × 1 = 6.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">3.2 Formula for Permutations</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            The number of ways to arrange r elements selected from n distinct
+            elements is:
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; text-align: center;">
+            <p style="font-size: 20px; font-weight: bold; line-height:1.7;">
+                P(n, r) = n! / (n - r)!
+            </p>
+        </div>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Where:</b></p>
+        <ul style="font-size: 16px;">
+            <li>n = Total number of elements.</li>
+            <li>r = Number of elements selected.</li>
+            <li>! = Factorial operation.</li>
+        </ul>
+
+        <h3 style="color: #444; font-size:21px;">3.3 Algorithm to Generate Permutations</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A recursive backtracking algorithm can generate permutations.
+            It selects one unused element at a time and continues until
+            a complete arrangement is formed.
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+            <p style="font-size: 17px; font-weight: bold; line-height:1.7;">Pseudocode:</p>
+            <pre style="font-size: 15px; white-space: pre-wrap;">
+GENERATE-PERMUTATIONS(A, position)
+
+    IF position = length(A)
+        PRINT A
+        RETURN
+
+    FOR i = position TO length(A) - 1
+        SWAP A[position] WITH A[i]
+
+        GENERATE-PERMUTATIONS(A, position + 1)
+
+        SWAP A[position] WITH A[i]
+            </pre>
+        </div>
+
+        <h3 style="color: #444; font-size:21px;">3.4 Example</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Input: A = {1, 2, 3}
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">Output:</p>
+
+        <ul style="font-size: 16px;">
+            <li>1 2 3</li>
+            <li>1 3 2</li>
+            <li>2 1 3</li>
+            <li>2 3 1</li>
+            <li>3 2 1</li>
+            <li>3 1 2</li>
+        </ul>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Total number of permutations = 3! = 6.
+        </p>
+    </section>
+
+    <!-- Combinations -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            4. Generating Combinations
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">4.1 Meaning of Combination</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A combination is a selection of elements from a given set where
+            the order of selection does not matter.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Example:</b></p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Consider the set {A, B, C}. The combinations of two elements are:
+        </p>
+
+        <ul style="font-size: 16px;">
+            <li>AB</li>
+            <li>AC</li>
+            <li>BC</li>
+        </ul>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            AB and BA represent the same combination because order does not matter.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">4.2 Formula for Combinations</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            The number of ways to select r elements from n distinct elements is:
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; text-align: center;">
+            <p style="font-size: 20px; font-weight: bold; line-height:1.7;">
+                C(n, r) = n! / [r! × (n - r)!]
+            </p>
+        </div>
+
+        <h3 style="color: #444; font-size:21px;">4.3 Algorithm to Generate Combinations</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Combinations can be generated using recursion. The algorithm
+            selects elements in increasing index order to avoid generating
+            duplicate selections.
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+            <p style="font-size: 17px; font-weight: bold; line-height:1.7;">Pseudocode:</p>
+            <pre style="font-size: 15px; white-space: pre-wrap;">
+GENERATE-COMBINATIONS(A, start, r, current)
+
+    IF length(current) = r
+        PRINT current
+        RETURN
+
+    FOR i = start TO length(A) - 1
+        ADD A[i] TO current
+
+        GENERATE-COMBINATIONS(A, i + 1, r, current)
+
+        REMOVE LAST ELEMENT FROM current
+            </pre>
+        </div>
+
+        <h3 style="color: #444; font-size:21px;">4.4 Example</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Input: A = {1, 2, 3}, r = 2
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">Output:</p>
+
+        <ul style="font-size: 16px;">
+            <li>{1, 2}</li>
+            <li>{1, 3}</li>
+            <li>{2, 3}</li>
+        </ul>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Total combinations = 3! / (2! × 1!) = 3.
+        </p>
+    </section>
+
+    <!-- Subsets -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            5. Generating Subsets
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">5.1 Meaning of Subset</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            A subset is a collection of zero or more elements selected from
+            a given set. Every set contains an empty subset and the set itself.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;"><b>Example:</b></p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Consider the set A = {1, 2, 3}.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">Its subsets are:</p>
+
+        <ul style="font-size: 16px;">
+            <li>{ }</li>
+            <li>{1}</li>
+            <li>{2}</li>
+            <li>{3}</li>
+            <li>{1, 2}</li>
+            <li>{1, 3}</li>
+            <li>{2, 3}</li>
+            <li>{1, 2, 3}</li>
+        </ul>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Total number of subsets = 2³ = 8.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">5.2 Formula for Subsets</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            If a set contains n elements, the total number of possible subsets is:
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; text-align: center;">
+            <p style="font-size: 20px; font-weight: bold; line-height:1.7;">
+                Total Subsets = 2ⁿ
+            </p>
+        </div>
+
+        <h3 style="color: #444; font-size:21px;">5.3 Algorithm to Generate Subsets</h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Subsets can be generated using recursion. For every element,
+            the algorithm considers two possibilities: include the element
+            in the current subset or exclude it.
+        </p>
+
+        <div style="padding: 15px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+            <p style="font-size: 17px; font-weight: bold; line-height:1.7;">Pseudocode:</p>
+            <pre style="font-size: 15px; white-space: pre-wrap;">
+GENERATE-SUBSETS(A, index, current)
+
+    IF index = length(A)
+        PRINT current
+        RETURN
+
+    GENERATE-SUBSETS(A, index + 1, current)
+
+    ADD A[index] TO current
+
+    GENERATE-SUBSETS(A, index + 1, current)
+
+    REMOVE LAST ELEMENT FROM current
+            </pre>
+        </div>
+
+        <h3 style="color: #444; font-size:21px;">5.4 Example</h3>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Input: A = {A, B}
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">Output:</p>
+
+        <ul style="font-size: 16px;">
+            <li>{ }</li>
+            <li>{A}</li>
+            <li>{B}</li>
+            <li>{A, B}</li>
+        </ul>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Total subsets = 2² = 4.
+        </p>
+    </section>
+
+    <!-- Comparison -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            6. Comparison Between Permutations, Combinations and Subsets
+        </h2>
+
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+                <thead>
+                    <tr style="background-color: #1f3a5f; color: white;">
+                        <th style="padding: 12px; border: 1px solid #ddd;">Feature</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Permutations</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Combinations</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Subsets</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #f5f7fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;">Meaning</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Arrangement</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Selection</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Grouping</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Order</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Important</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Not important</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Not important</td>
+                    </tr>
+                    <tr style="background-color: #f5f7fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;">Formula</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">n! / (n-r)!</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">n! / [r!(n-r)!]</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">2ⁿ</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Example</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">ABC, BAC</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">AB, AC</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">{ }, {A}, {B}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Complexity -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            7. Time and Space Complexity Analysis
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The time complexity of combinatorial generation depends on the
+            number of objects produced and the cost of writing each object.
+            Generating every possible object can require a large amount of time.
+        </p>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+            <thead>
+                <tr style="background-color: #1f3a5f; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Object</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Number of Outputs</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Time to Materialize All Outputs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Permutations of n elements</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">n!</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Θ(n × n!)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Combinations of n elements taken r at a time</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">C(n, r)</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Θ(r × C(n, r))</td>
+                </tr>
+                <tr style="background-color: #f5f7fa;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Subsets of n elements</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">2ⁿ</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Θ(n × 2ⁿ)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            These time complexities count the cost of materializing all outputs.
+            The auxiliary space used by recursive generation is generally
+            proportional to the recursion depth and the current output size,
+            excluding storage for all generated results.
+        </p>
+    </section>
+
+    <!-- Applications -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            8. Applications of Combinatorial Generation
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li><b>Scheduling:</b> Generating possible schedules for tasks and events.</li>
+            <li><b>Cryptography:</b> Studying possible arrangements and combinations.</li>
+            <li><b>Optimization:</b> Exploring possible solutions to optimization problems.</li>
+            <li><b>Probability:</b> Calculating possible outcomes of experiments.</li>
+            <li><b>Computer Science:</b> Solving search, arrangement and selection problems.</li>
+            <li><b>Testing:</b> Generating different input combinations for software testing.</li>
+        </ul>
+    </section>
+
+    <!-- Advantages -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            9. Advantages
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>Provides a systematic way to generate possible arrangements and selections.</li>
+            <li>Helps explore different possible solutions to a problem.</li>
+            <li>Recursive and backtracking techniques make generation easier to implement.</li>
+            <li>Useful in mathematical, scientific and real-world applications.</li>
+        </ul>
+    </section>
+
+    <!-- Limitations -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            10. Limitations
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>The number of generated objects can grow very quickly.</li>
+            <li>Generating all possibilities may require significant execution time.</li>
+            <li>Storing all generated results can require large amounts of memory.</li>
+            <li>Not suitable for large inputs when every possible result must be generated.</li>
+        </ul>
+    </section>
+
+    <!-- Conclusion -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            11. Conclusion
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Generating combinatorial objects is an important topic in Design
+            and Analysis of Algorithms. Permutations, combinations and subsets
+            help us understand different ways of arranging and selecting
+            elements from a given set.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Recursive and backtracking techniques provide systematic methods
+            for generating these objects. Understanding their formulas and
+            complexity helps in designing efficient algorithms for
+            combinatorial problems.
+        </p>
+    </section>
+
+    <!-- References -->
+    <section>
+        <h2 style="color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            12. References
+        </h2>
+
+        <ul style="font-size: 16px;">
+            <li>Introduction to Algorithms – Thomas H. Cormen et al.</li>
+            <li>Fundamentals of Computer Algorithms – Ellis Horowitz and Sartaj Sahni.</li>
+            <li>Design and Analysis of Algorithms – Course learning materials.</li>
+        </ul>
+    </section>
+
+    <!-- Closing -->
+    <section style="margin-top: 30px; padding: 20px; background-color: #f5f7fa; text-align: center; border-radius: 5px;">
+        <h2 style="color: #1f3a5f; font-size:24px;">
+            End of Topic
+        </h2>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Thank you for exploring Generating Combinatorial Objects.
+        </p>
+
+        <p style="font-size: 14px; font-style: italic; color: #555; line-height:1.7;">
+            Design and Analysis of Algorithms – Learning Portfolio
+        </p>
+    </section>
+
+</main>
+
+</body>
+</html>

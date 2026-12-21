@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Open Ended Experiment | DAA Portfolio</title>
+<!-- Relative paths so the site works on GitHub Pages -->
+
+<script defer="" src="js/script.js"></script>
+<script defer="" src="js/title-font.js"></script>
+</head>
+<body style="box-sizing:border-box; margin:0;   line-height:1.7;   display:flex; flex-direction:column; min-height:100vh; font-family:'Segoe UI',Arial,sans-serif; font-size:16px; color:#222222; background:#f6f7f4;">
+<!-- Shared dark hero header and navigation -->
+<nav aria-label="Main navigation" data-nav="" data-style-max600="padding:10px 16px;" style="box-sizing:border-box; position:relative; z-index:5; color:#fff; background:#303030; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; align-content:space-between; justify-content:space-between; column-gap:18px;">
+<a data-style-hover="color:#ffda32;" href="index.html" style="box-sizing:border-box; color:#fff; text-decoration:none;   white-space:nowrap; order:1; font-weight:400; font-size:20px; letter-spacing:0;">DAA Portfolio</a>
+<button aria-controls="nav-menu" aria-expanded="false" data-nav-toggle="" data-style-max900="display:block; flex:0 0 100%; text-align:center; padding:8px 10px;" style="box-sizing:border-box; display:none; width:100%; padding:14px 20px; background:none; border:0; color:#fff; font:inherit; font-size:1.05rem; text-align:left; cursor:pointer; order:4;">Menu</button>
+<ul data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:5; background:#222; justify-content:flex-start;" data-style-open="display:flex;" id="nav-menu" style="box-sizing:border-box; list-style:none;  padding:0; max-width:none; display:flex;   order:3; width:100%; margin:0; justify-content:center; flex-wrap:wrap;">
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="index.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Home</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="introduction.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Introduction</a></li>
+<li data-dropdown="" data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative; display:flex; flex-wrap:wrap">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 0 12px 10px;" data-style-max900="width:auto; text-align:left; padding:12px 0 12px 16px; flex:1;" style="box-sizing:border-box; display:block; padding:12px 0 12px 11px; flex:1; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;" href="self-learning/self-learning.html">Self-Learning</a>
+<button aria-label="Show Self-Learning topics" aria-expanded="false" data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px 12px 5px;" data-style-max900="padding:12px 16px;" data-submenu-toggle="" style="box-sizing:border-box; display:block; padding:12px 11px 12px 5px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;"><span aria-hidden="true" style="box-sizing:border-box;">⌄</span></button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="self-learning/theory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Theory</a>
+<button aria-expanded="false" aria-label="Show Theory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/masters-theorem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Master's Theorem</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/theory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="self-learning/laboratory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Laboratory</a>
+<button aria-expanded="false" aria-label="Show Laboratory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="self-learning/laboratory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a aria-current="page" data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="open-ended-experiment.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; font-weight:600; background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32;">Open-Ended Experiment</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="learning-reflections.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Reflections</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="about-me.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">About Me</a></li>
+</ul>
+<button aria-expanded="false" aria-label="Show site search" data-search-toggle="" data-style-hover="color:#ffda32;" data-style-max900="padding:5px;" style="box-sizing:border-box; border:0; color:#fff; background:transparent; font-size:2rem; line-height:1; cursor:pointer; padding:6px 0 6px 12px; order:2;" type="button"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:block;"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+<form action="index.html" data-search-panel="" data-style-open="display:flex; gap:6px;" role="search" style="box-sizing:border-box; display:none; position:absolute; right:28px; top:58px; background:#fff; padding:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); border-radius:4px; z-index:70;">
+<label for="site-search-input" style="box-sizing:border-box; position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Search this portfolio</label>
+<input id="site-search-input" placeholder="Search topics..." style="box-sizing:border-box; padding:9px 10px; border:1px solid #ccd3ce; border-radius:3px; min-width:190px; font:inherit; color:#222;" type="search"/>
+<button data-style-hover="background:#10392d;" style="box-sizing:border-box; background:#174c3c; color:#fff; border:0; border-radius:3px; padding:8px 12px; cursor:pointer; font:inherit;" type="submit">Search</button>
+</form>
+</nav>
+<header data-style-max600="min-height:300px;" style="box-sizing:border-box; position:relative; min-height:400px; overflow:visible; color:#fff; font-family:'Segoe UI',Arial,sans-serif; background:#303030 url('assets/images/header-map.png') center top / 1600px 440px repeat;">
+<div data-title-wrap="" style="box-sizing:border-box; position:absolute; z-index:1; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; padding:0 16px; pointer-events:none;">
+<div style="box-sizing:border-box; display:inline-block; min-width:min(827px,100%); max-width:100%;">
+<h1 style="margin:0; color:#fff; font-family:PortfolioTitle,'Bahnschrift Light Condensed','Arial Narrow','Segoe UI',Arial,sans-serif; font-weight:300; font-size:clamp(34px,6.2vw,96px); line-height:1.15; text-transform:uppercase; text-wrap:balance; overflow-wrap:break-word;">Open Ended<br style="box-sizing:border-box;"/>Experiement</h1>
+<span aria-hidden="true" style="display:block; height:clamp(8px,1.1vw,15px); background:#ffda32; margin-top:10px;"></span>
+</div>
+</div>
+</header>
+
+<main style="padding: 25px;    font-family:'Segoe UI',Arial,sans-serif; color:#222222; line-height:1.7; background:#f6f7f4; font-size:16px;">
+
+    <!-- Experiment Title -->
+    <section style="margin-bottom: 35px; padding: 25px; background-color: #f5f7fa; ">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; margin-top: 0; margin-bottom: 12px; font-size:24px;">
+            Open-Ended Experiment
+        </h2>
+
+        <h3 style="font-weight: 600; font-style: italic; color: #555; margin-bottom: 18px; font-size:21px;">
+            Line-Level Difference Engine Using Dynamic Programming and LCS
+        </h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            This experiment focuses on designing a line-level difference engine
+            using Dynamic Programming and the Longest Common Subsequence (LCS)
+            algorithm. The system compares an original source file with its
+            updated version and identifies unchanged, deleted, and newly
+            inserted lines.
+        </p>
+
+    </section>
+
+
+    <!-- Problem Statement -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            1. Problem Statement
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Modern version control systems avoid storing redundant copies
+            of frequently edited source files by recording only the exact
+            changes between revisions. Comparing two versions of a file
+            line by line can help identify the changes made.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The objective is to develop a difference engine using Dynamic
+            Programming and the Longest Common Subsequence approach. It
+            identifies the maximum sequence of unchanged lines preserved
+            in order between the original and updated files. Based on this
+            alignment, the system generates a patch report showing retained,
+            deleted, and inserted lines.
+        </p>
+
+    </section>
+
+
+    <!-- Objectives -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            2. Objectives
+        </h2>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+            <li>To understand the Longest Common Subsequence algorithm.</li>
+            <li>To apply Dynamic Programming to compare two versions of a file.</li>
+            <li>To identify unchanged lines between the original and updated files.</li>
+            <li>To detect deleted and newly inserted lines.</li>
+            <li>To generate a minimal patch report using the LCS result.</li>
+            <li>To analyze the time and space complexity of the proposed solution.</li>
+            <li>To evaluate the algorithm using different test cases.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Proposed Solution -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            3. Proposed Solution
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The proposed system accepts two versions of a source file:
+            the original file and the updated file. It compares their
+            lines using the LCS algorithm and constructs a Dynamic
+            Programming table to find the longest sequence of matching
+            lines in the same order.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            After constructing the table, the algorithm traces back
+            through it to identify the required operations:
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+            <li><strong style="color: #1f3a5f;">Retained (+):</strong> Lines that remain unchanged in both versions.</li>
+            <li><strong style="color: #1f3a5f;">Deleted (-):</strong> Lines present in the original version but missing from the updated version.</li>
+            <li><strong style="color: #1f3a5f;">Inserted (+):</strong> New lines present in the updated version but not in the original version.</li>
+        </ul>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The resulting patch report represents a minimum number of
+            line insertions and deletions required to transform the
+            original file into the updated file.
+        </p>
+
+    </section>
+
+
+    <!-- Data Structures -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            4. Data Structures Used
+        </h2>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Vector of Strings:</strong>
+                Stores the lines of the original and updated files.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">2D Dynamic Programming Table:</strong>
+                Stores LCS lengths for different pairs of line sequences.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">String:</strong>
+                Represents each individual line of a file.
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- Algorithm -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            5. Algorithm / Pseudocode
+        </h2>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            <strong style="color: #1f3a5f;">Step 1:</strong>
+            Read the original and updated file lines.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            <strong style="color: #1f3a5f;">Step 2:</strong>
+            Create a DP table of size (n+1) × (m+1), where n and m are the
+            number of lines in the two versions.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            <strong style="color: #1f3a5f;">Step 3:</strong>
+            If the current lines match, set DP[i][j] = 1 + DP[i-1][j-1].
+            Otherwise, set DP[i][j] to the maximum of DP[i-1][j] and DP[i][j-1].
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            <strong style="color: #1f3a5f;">Step 4:</strong>
+            Trace back through the DP table to identify retained,
+            deleted, and inserted lines.
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            <strong style="color: #1f3a5f;">Step 5:</strong>
+            Display the patch report in the correct order.
+        </p>
+
+        <h3 style="color: #444; margin-top: 20px; font-size:21px;">
+            Pseudocode
+        </h3>
+
+        <pre style="background-color: #f5f7fa; border: 1px solid #ddd; padding: 18px; overflow-x: auto; font-size: 15px;"><code>START
+
+Read original lines A
+Read updated lines B
+
+n = number of lines in A
+m = number of lines in B
+
+Create DP table of size (n+1) x (m+1)
+
+FOR i = 1 TO n
+    FOR j = 1 TO m
+        IF A[i-1] == B[j-1]
+            DP[i][j] = 1 + DP[i-1][j-1]
+        ELSE
+            DP[i][j] = MAX(DP[i-1][j], DP[i][j-1])
+        END IF
+    END FOR
+END FOR
+
+Trace back through the DP table
+
+Identify:
+    Retained lines
+    Deleted lines
+    Inserted lines
+
+Display the patch report
+
+STOP</code></pre>
+
+    </section>
+
+
+    <!-- Design Technique -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            6. Design Technique
+        </h2>
+
+        <h3 style="color: #444; font-size:21px;">
+            Dynamic Programming
+        </h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Dynamic Programming is used to solve problems by dividing
+            them into smaller overlapping subproblems and storing
+            their results to avoid repeated calculations.
+        </p>
+
+        <h3 style="color: #444; font-size:21px;">
+            Longest Common Subsequence (LCS)
+        </h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            LCS finds the longest sequence of elements that appears
+            in the same relative order in two sequences. In this
+            experiment, each element represents a complete line
+            of a source file.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The LCS helps identify the unchanged lines, while the
+            remaining lines are classified as insertions or deletions.
+        </p>
+
+    </section>
+
+
+    <!-- C++ Implementation -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            7. C++ Implementation
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The following C++ program compares two versions of a file
+            using the LCS-based Dynamic Programming technique and
+            generates a patch report.
+        </p>
+
+        <pre style="background-color: #f5f7fa; border: 1px solid #ddd; padding: 18px; border-radius: 5px; overflow-x: auto; font-size: 14px;"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    int n, m;
+
+    cout &lt;&lt; "Enter number of lines in original file: ";
+    cin &gt;&gt; n;
+
+    vector&lt;string&gt; original(n);
+
+    cout &lt;&lt; "Enter original file lines:\\n";
+    cin.ignore();
+
+    for (int i = 0; i &lt; n; i++) {
+        getline(cin, original[i]);
+    }
+
+    cout &lt;&lt; "Enter number of lines in updated file: ";
+    cin &gt;&gt; m;
+
+    vector&lt;string&gt; updated(m);
+
+    cout &lt;&lt; "Enter updated file lines:\\n";
+    cin.ignore();
+
+    for (int i = 0; i &lt; m; i++) {
+        getline(cin, updated[i]);
+    }
+
+    // Create the DP table
+    vector&lt;vector&lt;int&gt;&gt; dp(
+        n + 1, vector&lt;int&gt;(m + 1, 0)
+    );
+
+    // Calculate LCS
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= m; j++) {
+
+            if (original[i - 1] == updated[j - 1]) {
+                dp[i][j] = 1 + dp[i - 1][j - 1];
+            }
+            else {
+                dp[i][j] = max(
+                    dp[i - 1][j],
+                    dp[i][j - 1]
+                );
+            }
+        }
+    }
+
+    cout &lt;&lt; "\\nLongest Common Subsequence: "
+         &lt;&lt; dp[n][m] &lt;&lt; " lines\\n";
+
+    // Generate patch report
+    vector&lt;string&gt; report;
+
+    int i = n;
+    int j = m;
+
+    while (i &gt; 0 &amp;&amp; j &gt; 0) {
+
+        if (original[i - 1] == updated[j - 1]) {
+            report.push_back("  " + original[i - 1]);
+            i--;
+            j--;
+        }
+        else if (dp[i - 1][j] &gt;= dp[i][j - 1]) {
+            report.push_back("- " + original[i - 1]);
+            i--;
+        }
+        else {
+            report.push_back("+ " + updated[j - 1]);
+            j--;
+        }
+    }
+
+    // Remaining original lines are deleted
+    while (i &gt; 0) {
+        report.push_back("- " + original[i - 1]);
+        i--;
+    }
+
+    // Remaining updated lines are inserted
+    while (j &gt; 0) {
+        report.push_back("+ " + updated[j - 1]);
+        j--;
+    }
+
+    // Display report in forward order
+    reverse(report.begin(), report.end());
+
+    cout &lt;&lt; "\\n========== PATCH REPORT ==========\\n";
+
+    for (const string&amp; line : report) {
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+
+    cout &lt;&lt; "==================================\\n";
+
+    return 0;
+}</code></pre>
+
+        <p style="font-size: 14px; color: #555; margin-top: 12px; line-height:1.7;">
+            Note: A space before a line indicates that it is retained,
+            a minus sign indicates deletion, and a plus sign indicates insertion.
+        </p>
+
+    </section>
+
+
+    <!-- Sample Input -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            8. Sample Input
+        </h2>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Original file:
+        </p>
+
+        <pre style="background-color: #f5f7fa; border: 1px solid #ddd; padding: 15px; overflow-x: auto; font-size: 14px;"><code>int main() {
+    cout &lt;&lt; "Hello";
+    return 0;
+}</code></pre>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Updated file:
+        </p>
+
+        <pre style="background-color: #f5f7fa; border: 1px solid #ddd; padding: 15px; overflow-x: auto; font-size: 14px;"><code>int main() {
+    cout &lt;&lt; "Welcome";
+    cout &lt;&lt; "World";
+    return 0;
+}</code></pre>
+
+    </section>
+
+
+    <!-- Sample Output -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            9. Sample Output
+        </h2>
+
+        <pre style="background-color: #f5f7fa; border: 1px solid #ddd; padding: 18px; overflow-x: auto; font-size: 14px;"><code>Longest Common Subsequence: 3 lines
+
+========== PATCH REPORT ==========
+  int main() {
+-     cout &lt;&lt; "Hello";
++     cout &lt;&lt; "Welcome";
++     cout &lt;&lt; "World";
+      return 0;
+}
+==================================</code></pre>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The output shows three retained lines, one deleted line,
+            and two inserted lines. The unchanged lines are preserved
+            in their original order.
+        </p>
+
+    </section>
+
+
+    <!-- Complexity Analysis -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            10. Time and Space Complexity Analysis
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Let n represent the number of lines in the original file
+            and m represent the number of lines in the updated file.
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Best Case:</strong>
+                Ω(n × m) for this implementation, because the complete
+                DP table is calculated even when the files are identical.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Average Case:</strong>
+                Θ(n × m) for the DP computation.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Worst Case:</strong>
+                O(n × m) for the DP computation.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong style="color: #1f3a5f;">Space Complexity:</strong>
+                O(n × m) for storing the DP table.
+            </li>
+
+        </ul>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The DP table requires O(n × m) time to construct.
+            Reconstructing the patch report takes O(n + m) time.
+            Therefore, the overall time complexity is O(n × m),
+            and the space complexity is O(n × m).
+        </p>
+
+        <p style="font-size: 14px; color: #555; text-align: justify; line-height:1.7;">
+            These bounds assume line comparisons take constant time.
+            If line lengths vary, the cost of comparing strings must
+            also be considered.
+        </p>
+
+    </section>
+
+
+    <!-- Test Cases -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            11. Test Cases and Evaluation
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The algorithm can be evaluated using different input
+            conditions to verify its correctness and behavior.
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li>
+                <strong>Test Case 1 – Identical Files:</strong>
+                Both files contain the same lines. All lines should
+                be retained, with no insertions or deletions.
+            </li>
+
+            <li>
+                <strong>Test Case 2 – Inserted Lines:</strong>
+                The updated file contains additional lines. These
+                should be identified as insertions.
+            </li>
+
+            <li>
+                <strong>Test Case 3 – Deleted Lines:</strong>
+                The original file contains lines missing from the
+                updated file. These should be identified as deletions.
+            </li>
+
+            <li>
+                <strong>Test Case 4 – Modified Lines:</strong>
+                A line is changed in the updated file. The old line
+                should be deleted and the new line inserted.
+            </li>
+
+            <li>
+                <strong>Test Case 5 – Empty File:</strong>
+                An empty original or updated file should be handled
+                correctly.
+            </li>
+
+        </ul>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Execution time can be recorded for different numbers
+            of lines and compared with the theoretical O(n × m)
+            complexity.
+        </p>
+
+    </section>
+
+
+    <!-- Applications -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            12. Real-World Applications
+        </h2>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+            <li>Version control systems for tracking source code changes.</li>
+            <li>File comparison tools for identifying differences between documents.</li>
+            <li>Code review systems for displaying modifications.</li>
+            <li>Patch generation tools for applying software updates.</li>
+            <li>Document comparison applications for tracking revisions.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Conclusion -->
+    <section style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            13. Conclusion
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The open-ended experiment demonstrates how Dynamic
+            Programming and the Longest Common Subsequence algorithm
+            can be used to compare two versions of a source file.
+            The system identifies unchanged lines and generates
+            a patch report containing retained, deleted, and inserted
+            lines.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The experiment provides practical understanding of
+            Dynamic Programming, sequence comparison, algorithm
+            efficiency, and the application of DAA concepts in
+            real-world version control systems.
+        </p>
+
+    </section>
+
+
+    <!-- Result -->
+    <section style="margin-bottom: 30px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            14. Result
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; background-color: #f5f7fa; padding: 18px; line-height:1.7;">
+            Thus, the line-level difference engine was designed
+            and implemented successfully using Dynamic Programming
+            and the Longest Common Subsequence algorithm in C++.
+            The program identifies retained, deleted, and inserted
+            lines and generates a patch report with minimum
+            insertions and deletions.
+        </p>
+
+    </section>
+
+
+    <!-- Thank You -->
+    <section style="text-align: center; padding: 22px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+
+        <h3 style="font-weight: bold; color: #1f3a5f; margin: 0; font-size:21px;">
+            Thank You!
+        </h3>
+
+        <p style="font-size: 14px; font-style: italic; color: #666; margin-bottom: 0; line-height:1.7;">
+            Applying Dynamic Programming to Real-World Problems.
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Strassen's Matrix Multiplication (Theory) | DAA Portfolio</title>
+<!-- Relative paths so the site works on GitHub Pages -->
+
+<script defer="" src="../../js/script.js"></script>
+<script defer="" src="../../js/title-font.js"></script>
+</head>
+<body style="box-sizing:border-box; margin:0;   line-height:1.7;   display:flex; flex-direction:column; min-height:100vh; font-family:'Segoe UI',Arial,sans-serif; font-size:16px; color:#222222; background:#f6f7f4;">
+<!-- Shared dark hero header and navigation -->
+<nav aria-label="Main navigation" data-nav="" data-style-max600="padding:10px 16px;" style="box-sizing:border-box; position:relative; z-index:5; color:#fff; background:#303030; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; align-content:space-between; justify-content:space-between; column-gap:18px;">
+<a data-style-hover="color:#ffda32;" href="../../index.html" style="box-sizing:border-box; color:#fff; text-decoration:none;   white-space:nowrap; order:1; font-weight:400; font-size:20px; letter-spacing:0;">DAA Portfolio</a>
+<button aria-controls="nav-menu" aria-expanded="false" data-nav-toggle="" data-style-max900="display:block; flex:0 0 100%; text-align:center; padding:8px 10px;" style="box-sizing:border-box; display:none; width:100%; padding:14px 20px; background:none; border:0; color:#fff; font:inherit; font-size:1.05rem; text-align:left; cursor:pointer; order:4;">Menu</button>
+<ul data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:5; background:#222; justify-content:flex-start;" data-style-open="display:flex;" id="nav-menu" style="box-sizing:border-box; list-style:none;  padding:0; max-width:none; display:flex;   order:3; width:100%; margin:0; justify-content:center; flex-wrap:wrap;">
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../index.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Home</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../introduction.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Introduction</a></li>
+<li data-dropdown="" data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative; display:flex; flex-wrap:wrap">
+<a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 0 12px 10px;" data-style-max900="width:auto; text-align:left; padding:12px 0 12px 16px; flex:1;" style="box-sizing:border-box; display:block; padding:12px 0 12px 11px; flex:1; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;" href="../self-learning.html">Self-Learning</a>
+<button aria-label="Show Self-Learning topics" aria-expanded="false" data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px 12px 5px;" data-style-max900="padding:12px 16px;" data-submenu-toggle="" style="box-sizing:border-box; display:block; padding:12px 11px 12px 5px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;"><span aria-hidden="true" style="box-sizing:border-box;">⌄</span></button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/theory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Theory</a>
+<button aria-expanded="false" aria-label="Show Theory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/masters-theorem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Master's Theorem</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/theory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+<li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap">
+<a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:32px;" href="../../self-learning/laboratory/index.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; flex:1;">Laboratory</a>
+<button aria-expanded="false" aria-label="Show Laboratory topics" data-style-hover="background:#f1f5ef;" data-submenu-toggle="" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 16px; cursor:pointer; font-size:.9rem;">⌄</button>
+<ul data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; flex-basis:100%; border-radius:0;" data-style-open="display:block;" data-submenu="" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:60; min-width:270px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.25); border-radius:3px;">
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/strassens-matrix-multiplication.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Strassen's Matrix Multiplication</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/generating-combinatorial-objects.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Generating Combinatorial Objects</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/topological-sorting.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Topological Sorting</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/skip-lists.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Skip Lists</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/boyer-moore-pattern-matching.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Boyer-Moore Pattern Matching</a></li>
+<li style="box-sizing:border-box;"><a data-style-hover="color:#174c3c; background:#f1f5ef; box-shadow:inset 0 -3px 0 #ffda32;" data-style-max900="width:100%; padding-left:48px;" href="../../self-learning/laboratory/travelling-salesperson-problem.html" style="box-sizing:border-box; display:block; padding:11px 17px; color:#454b47; text-decoration:none; background:none; border:0; border-top:1px solid #edf0ec; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../open-ended-experiment.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Open-Ended Experiment</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../learning-reflections.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">Reflections</a></li>
+<li data-style-max900="border-top:1px solid rgba(255,255,255,.12);" style="box-sizing:border-box; position:relative"><a data-style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 -3px 0 #ffda32; color:#fff;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" href="../../about-me.html" style="box-sizing:border-box; display:block; padding:12px 11px; color:rgba(255,255,255,.92); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; text-align:left; white-space:nowrap;">About Me</a></li>
+</ul>
+<button aria-expanded="false" aria-label="Show site search" data-search-toggle="" data-style-hover="color:#ffda32;" data-style-max900="padding:5px;" style="box-sizing:border-box; border:0; color:#fff; background:transparent; font-size:2rem; line-height:1; cursor:pointer; padding:6px 0 6px 12px; order:2;" type="button"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:block;"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+<form action="../../index.html" data-search-panel="" data-style-open="display:flex; gap:6px;" role="search" style="box-sizing:border-box; display:none; position:absolute; right:28px; top:58px; background:#fff; padding:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); border-radius:4px; z-index:70;">
+<label for="site-search-input" style="box-sizing:border-box; position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Search this portfolio</label>
+<input id="site-search-input" placeholder="Search topics..." style="box-sizing:border-box; padding:9px 10px; border:1px solid #ccd3ce; border-radius:3px; min-width:190px; font:inherit; color:#222;" type="search"/>
+<button data-style-hover="background:#10392d;" style="box-sizing:border-box; background:#174c3c; color:#fff; border:0; border-radius:3px; padding:8px 12px; cursor:pointer; font:inherit;" type="submit">Search</button>
+</form>
+</nav>
+<header data-style-max600="min-height:300px;" style="box-sizing:border-box; position:relative; min-height:400px; overflow:visible; color:#fff; font-family:'Segoe UI',Arial,sans-serif; background:#303030 url('../../assets/images/header-map.png') center top / 1600px 440px repeat;">
+<div data-title-wrap="" style="box-sizing:border-box; position:absolute; z-index:1; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; padding:0 16px; pointer-events:none;">
+<div style="box-sizing:border-box; display:inline-block; min-width:min(827px,100%); max-width:100%;">
+<h1 style="margin:0; color:#fff; font-family:PortfolioTitle,'Bahnschrift Light Condensed','Arial Narrow','Segoe UI',Arial,sans-serif; font-weight:300; font-size:clamp(34px,6.2vw,96px); line-height:1.15; text-transform:uppercase; text-wrap:balance; overflow-wrap:break-word;">Strassen's Matrix Multiplication</h1>
+<span aria-hidden="true" style="display:block; height:clamp(8px,1.1vw,15px); background:#ffda32; margin-top:10px;"></span>
+</div>
+</div>
+</header>
+
+<main style="padding: 25px;    font-family:'Segoe UI',Arial,sans-serif; color:#222222; line-height:1.7; background:#f6f7f4; font-size:16px;">
+
+    <!-- Introduction -->
+    <section id="introduction" style="margin-bottom: 35px; padding: 25px; background-color: #f5f7fa; ">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; margin-top: 0; font-size:24px;">
+            Strassen's Matrix Multiplication
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Strassen's Matrix Multiplication is an efficient
+            divide-and-conquer algorithm used to multiply two
+            square matrices. It was introduced by Volker Strassen
+            in 1969 and improved upon the conventional matrix
+            multiplication method.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The conventional matrix multiplication algorithm
+            requires eight recursive multiplications when two
+            matrices are divided into four smaller submatrices.
+            Strassen's algorithm reduces this number to seven
+            recursive multiplications by performing additional
+            matrix additions and subtractions.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            This reduction improves the asymptotic time complexity
+            from O(n³) to O(n<sup>log₂7</sup>), which is approximately
+            O(n<sup>2.807</sup>).
+        </p>
+
+    </section>
+
+
+    <!-- Definition -->
+    <section id="definition" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            1. Definition of Strassen's Matrix Multiplication
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Strassen's Matrix Multiplication is a divide-and-conquer
+            technique that multiplies two square matrices using
+            seven recursive multiplications instead of eight.
+            It reduces the number of multiplication operations
+            required during the recursive process.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The algorithm divides each input matrix into four
+            smaller submatrices, calculates seven intermediate
+            products, and combines them to obtain the final
+            product matrix.
+        </p>
+
+    </section>
+
+
+    <!-- Matrix Multiplication -->
+    <section id="matrix-multiplication" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            2. Matrix Multiplication
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Matrix multiplication is a mathematical operation
+            in which two matrices are multiplied to produce
+            a third matrix. If matrix A has dimensions m × n
+            and matrix B has dimensions n × p, their product
+            C will have dimensions m × p.
+        </p>
+
+        <p style="font-size: 16px; font-weight: bold; line-height:1.7;">
+            General Formula:
+        </p>
+
+        <div style="background-color: #f5f7fa; padding: 18px; border: 1px solid #ddd; border-radius: 5px; text-align: center; margin: 15px 0;">
+
+            <p style="font-size: 21px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                C[i][j] = Σ A[i][k] × B[k][j]
+            </p>
+
+            <p style="font-size: 15px; color: #555; line-height:1.7;">
+                Where k ranges from 1 to n.
+            </p>
+
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            In conventional multiplication, every element of
+            the resulting matrix is calculated by multiplying
+            the corresponding row of the first matrix with
+            the corresponding column of the second matrix.
+        </p>
+
+    </section>
+
+
+    <!-- Divide and Conquer -->
+    <section id="divide-conquer" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            3. Divide and Conquer Approach
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Strassen's algorithm follows the divide-and-conquer
+            approach. It divides the original matrices into
+            smaller submatrices, solves smaller multiplication
+            problems recursively, and combines their results.
+        </p>
+
+        <h3 style="font-weight: bold; color: #444; font-size:21px;">
+            Step 1: Divide the Matrices
+        </h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Consider two square matrices A and B of order n.
+            Each matrix is divided into four submatrices of
+            size n/2 × n/2.
+        </p>
+
+        <div style="background-color: #f5f7fa; padding: 20px; border: 1px solid #ddd; border-radius: 5px; margin: 15px 0;">
+
+            <p style="font-size: 19px; font-weight: bold; text-align: center; color: #1f3a5f; line-height:1.7;">
+                Matrix A
+            </p>
+
+            <p style="font-size: 18px; text-align: center; line-height:1.7;">
+                A = [ A11 &nbsp; A12 ]
+            </p>
+
+            <p style="font-size: 18px; text-align: center; line-height:1.7;">
+                &nbsp;&nbsp;&nbsp;&nbsp;[ A21 &nbsp; A22 ]
+            </p>
+
+            <p style="font-size: 19px; font-weight: bold; text-align: center; color: #1f3a5f; margin-top: 20px; line-height:1.7;">
+                Matrix B
+            </p>
+
+            <p style="font-size: 18px; text-align: center; line-height:1.7;">
+                B = [ B11 &nbsp; B12 ]
+            </p>
+
+            <p style="font-size: 18px; text-align: center; line-height:1.7;">
+                &nbsp;&nbsp;&nbsp;&nbsp;[ B21 &nbsp; B22 ]
+            </p>
+
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Here, A11, A12, A21, A22 and B11, B12, B21, B22
+            represent the four submatrices of the original matrices.
+        </p>
+
+
+        <h3 style="font-weight: bold; color: #444; font-size:21px;">
+            Step 2: Calculate Seven Products
+        </h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Instead of calculating eight products, Strassen's
+            algorithm calculates seven intermediate products
+            using the following formulas.
+        </p>
+
+        <div style="background-color: #f5f7fa; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+
+            <p style="font-size: 17px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                Seven Multiplication Formulas:
+            </p>
+
+            <ol style="font-size: 16px; padding-left: 25px;">
+
+                <li style="margin-bottom: 12px;">
+                    <strong>M1:</strong>
+                    <br>
+                    M1 = (A11 + A22) × (B11 + B22)
+                </li>
+
+                <li style="margin-bottom: 12px;">
+                    <strong>M2:</strong>
+                    <br>
+                    M2 = (A21 + A22) × B11
+                </li>
+
+                <li style="margin-bottom: 12px;">
+                    <strong>M3:</strong>
+                    <br>
+                    M3 = A11 × (B12 − B22)
+                </li>
+
+                <li style="margin-bottom: 12px;">
+                    <strong>M4:</strong>
+                    <br>
+                    M4 = A22 × (B21 − B11)
+                </li>
+
+                <li style="margin-bottom: 12px;">
+                    <strong>M5:</strong>
+                    <br>
+                    M5 = (A11 + A12) × B22
+                </li>
+
+                <li style="margin-bottom: 12px;">
+                    <strong>M6:</strong>
+                    <br>
+                    M6 = (A21 − A11) × (B11 + B12)
+                </li>
+
+                <li style="margin-bottom: 12px;">
+                    <strong>M7:</strong>
+                    <br>
+                    M7 = (A12 − A22) × (B21 + B22)
+                </li>
+
+            </ol>
+
+        </div>
+
+
+        <h3 style="font-weight: bold; color: #444; margin-top: 25px; font-size:21px;">
+            Step 3: Combine the Results
+        </h3>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            After calculating the seven intermediate products,
+            the four submatrices of the resulting matrix C are
+            calculated using the following formulas.
+        </p>
+
+        <div style="background-color: #f5f7fa; padding: 18px; border: 1px solid #ddd; border-radius: 5px;">
+
+            <p style="font-size: 17px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                Final Matrix Formulas:
+            </p>
+
+            <p style="font-size: 16px; line-height:1.7;">C11 = M1 + M4 − M5 + M7</p>
+            <p style="font-size: 16px; line-height:1.7;">C12 = M3 + M5</p>
+            <p style="font-size: 16px; line-height:1.7;">C21 = M2 + M4</p>
+            <p style="font-size: 16px; line-height:1.7;">C22 = M1 − M2 + M3 + M6</p>
+
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Finally, these four submatrices are combined to
+            obtain the resulting matrix C.
+        </p>
+
+    </section>
+
+
+    <!-- Example -->
+    <section id="example" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            4. Step-by-Step Example
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Consider two 2 × 2 matrices A and B. Multiply
+            these matrices using Strassen's algorithm.
+        </p>
+
+        <div style="background-color: #f5f7fa; padding: 20px; border: 1px solid #ddd; border-radius: 5px; text-align: center;">
+
+            <p style="font-size: 18px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                Given Matrices:
+            </p>
+
+            <p style="font-size: 19px; line-height:1.7;">
+                A = [ 1 &nbsp; 2 ] &nbsp;&nbsp;
+                B = [ 5 &nbsp; 6 ]
+            </p>
+
+            <p style="font-size: 19px; line-height:1.7;">
+                &nbsp;&nbsp;&nbsp;[ 3 &nbsp; 4 ] &nbsp;&nbsp;
+                &nbsp;&nbsp;[ 7 &nbsp; 8 ]
+            </p>
+
+        </div>
+
+        <p style="font-size: 16px; font-weight: bold; line-height:1.7;">
+            Step 1: Identify the Elements
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            A11 = 1, A12 = 2, A21 = 3, A22 = 4
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            B11 = 5, B12 = 6, B21 = 7, B22 = 8
+        </p>
+
+
+        <p style="font-size: 16px; font-weight: bold; line-height:1.7;">
+            Step 2: Calculate Seven Products
+        </p>
+
+        <ol style="font-size: 16px; padding-left: 25px;">
+
+            <li style="margin-bottom: 12px;">
+                <strong>M1:</strong>
+                <br>
+                = (1 + 4) × (5 + 8)
+                <br>
+                = 5 × 13 = 65
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong>M2:</strong>
+                <br>
+                = (3 + 4) × 5
+                <br>
+                = 7 × 5 = 35
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong>M3:</strong>
+                <br>
+                = 1 × (6 − 8)
+                <br>
+                = 1 × (-2) = -2
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong>M4:</strong>
+                <br>
+                = 4 × (7 − 5)
+                <br>
+                = 4 × 2 = 8
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong>M5:</strong>
+                <br>
+                = (1 + 2) × 8
+                <br>
+                = 3 × 8 = 24
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong>M6:</strong>
+                <br>
+                = (3 − 1) × (5 + 6)
+                <br>
+                = 2 × 11 = 22
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong>M7:</strong>
+                <br>
+                = (2 − 4) × (7 + 8)
+                <br>
+                = (-2) × 15 = -30
+            </li>
+
+        </ol>
+
+
+        <p style="font-size: 16px; font-weight: bold; line-height:1.7;">
+            Step 3: Calculate the Resulting Matrix
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            C11 = M1 + M4 − M5 + M7
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            C11 = 65 + 8 − 24 − 30 = 19
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            C12 = M3 + M5 = -2 + 24 = 22
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            C21 = M2 + M4 = 35 + 8 = 43
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            C22 = M1 − M2 + M3 + M6
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            C22 = 65 − 35 − 2 + 22 = 50
+        </p>
+
+
+        <div style="background-color: #f5f7fa; padding: 20px; border: 1px solid #ddd; border-radius: 5px; text-align: center; margin-top: 20px;">
+
+            <p style="font-size: 18px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                Final Result:
+            </p>
+
+            <p style="font-size: 22px; font-weight: bold; line-height:1.7;">
+                C = [ 19 &nbsp; 22 ]
+            </p>
+
+            <p style="font-size: 22px; font-weight: bold; line-height:1.7;">
+                &nbsp;&nbsp;&nbsp;[ 43 &nbsp; 50 ]
+            </p>
+
+        </div>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Therefore, the product of matrices A and B using
+            Strassen's algorithm is the matrix shown above.
+        </p>
+
+    </section>
+
+
+    <!-- Conventional Comparison -->
+    <section id="comparison-conventional" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            5. Conventional vs. Strassen's Matrix Multiplication
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Conventional matrix multiplication uses eight
+            recursive multiplications when the matrices are
+            divided into four submatrices. Strassen's method
+            reduces this number to seven by using additional
+            additions and subtractions.
+        </p>
+
+        <div style="overflow-x: auto;">
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 15px; text-align: center;">
+
+                <thead>
+                    <tr style="background-color: #1f3a5f; color: white;">
+                        <th style="padding: 12px; border: 1px solid #ddd;">Feature</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Conventional Method</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Strassen's Method</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Approach</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Divide and Conquer</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Divide and Conquer</td>
+                    </tr>
+
+                    <tr style="background-color: #f5f7fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;">Recursive Multiplications</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">8</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">7</td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Additional Operations</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Fewer additions</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">More additions and subtractions</td>
+                    </tr>
+
+                    <tr style="background-color: #f5f7fa;">
+                        <td style="padding: 12px; border: 1px solid #ddd;">Time Complexity</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">O(n³)</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">O(n<sup>2.807</sup>)</td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Performance</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Suitable for small matrices</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Can be faster for sufficiently large matrices</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Recurrence Relation -->
+    <section id="recurrence" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            6. Recurrence Relation of Strassen's Algorithm
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Strassen's algorithm divides two matrices into
+            smaller matrices of size n/2. It performs seven
+            recursive multiplications and requires additional
+            matrix additions and subtractions.
+        </p>
+
+        <div style="background-color: #f5f7fa; padding: 20px; border: 1px solid #ddd; border-radius: 5px; text-align: center;">
+
+            <p style="font-size: 20px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+                T(n) = 7T(n/2) + O(n²)
+            </p>
+
+        </div>
+
+        <p style="font-size: 16px; font-weight: bold; line-height:1.7;">
+            Applying Master Theorem:
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            a = 7, b = 2, f(n) = O(n²)
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            n<sup>log<sub>2</sub>7</sup> ≈ n<sup>2.807</sup>
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Since n² is polynomially smaller than
+            n<sup>log₂7</sup>, Case 1 of the Master Theorem applies.
+        </p>
+
+        <p style="font-size: 17px; font-weight: bold; color: #1f3a5f; line-height:1.7;">
+            Final Time Complexity: T(n) = Θ(n<sup>log₂7</sup>)
+        </p>
+
+        <p style="font-size: 16px; line-height:1.7;">
+            Approximately: Θ(n<sup>2.807</sup>).
+        </p>
+
+    </section>
+
+
+    <!-- Time Complexity -->
+    <section id="time-complexity" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            7. Time Complexity Analysis
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Time complexity describes how the execution time
+            of an algorithm increases with the size of the input.
+            Strassen's algorithm has a time complexity of
+            Θ(n<sup>2.807</sup>), which is better asymptotically
+            than the conventional method's Θ(n³).
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li style="margin-bottom: 12px;">
+                <strong>Best Case:</strong>
+                Θ(n<sup>2.807</sup>) for the standard recursive
+                implementation with a fixed base-case threshold.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong>Average Case:</strong>
+                Θ(n<sup>2.807</sup>) under the standard matrix-size
+                assumptions.
+            </li>
+
+            <li style="margin-bottom: 12px;">
+                <strong>Worst Case:</strong>
+                Θ(n<sup>2.807</sup>) for the standard recursive
+                implementation.
+            </li>
+
+        </ul>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The same asymptotic bound applies because the standard
+            algorithm performs the same recursive structure
+            regardless of the matrix values.
+        </p>
+
+    </section>
+
+
+    <!-- Space Complexity -->
+    <section id="space-complexity" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            8. Space Complexity Analysis
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Space complexity measures the amount of memory
+            required by an algorithm during execution. Strassen's
+            algorithm requires memory for intermediate matrices,
+            recursive calls, and temporary results.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            The exact space complexity depends on how the
+            implementation stores and manages intermediate
+            matrices. A straightforward implementation that
+            allocates temporary matrices at each recursive
+            level can use O(n²) peak auxiliary space.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            More memory-efficient implementations can reduce
+            temporary storage through careful reuse of memory.
+        </p>
+
+    </section>
+
+
+    <!-- Advantages -->
+    <section id="advantages" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            9. Advantages of Strassen's Algorithm
+        </h2>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li>Requires fewer recursive matrix multiplications.</li>
+
+            <li>Provides better asymptotic time complexity than conventional multiplication.</li>
+
+            <li>Uses the divide-and-conquer strategy effectively.</li>
+
+            <li>Useful for sufficiently large square matrix multiplication.</li>
+
+            <li>Introduces an important improvement in algorithm design and analysis.</li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- Limitations -->
+    <section id="limitations" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            10. Limitations of Strassen's Algorithm
+        </h2>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li>Requires additional matrix additions and subtractions.</li>
+
+            <li>Uses extra temporary memory for intermediate calculations.</li>
+
+            <li>May be slower than conventional multiplication for small matrices due to overhead.</li>
+
+            <li>Can have greater numerical errors when using floating-point arithmetic.</li>
+
+            <li>Non-power-of-two matrix dimensions may require padding or other implementation adjustments.</li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- Applications -->
+    <section id="applications" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            11. Applications of Strassen's Algorithm
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Strassen's algorithm is useful in applications
+            involving large matrix computations where reducing
+            the number of multiplication operations can improve
+            computational efficiency.
+        </p>
+
+        <ul style="font-size: 16px; padding-left: 25px;">
+
+            <li>Scientific and numerical computing.</li>
+
+            <li>Large-scale matrix operations.</li>
+
+            <li>Computer graphics and image processing.</li>
+
+            <li>Machine learning and data analysis.</li>
+
+            <li>Computational mathematics and simulations.</li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- Conclusion -->
+    <section id="conclusion" style="margin-bottom: 35px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            12. Conclusion
+        </h2>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Strassen's Matrix Multiplication is an important
+            divide-and-conquer algorithm that improves upon
+            conventional matrix multiplication by reducing
+            the number of recursive multiplications from eight
+            to seven.
+        </p>
+
+        <p style="font-size: 16px; text-align: justify; line-height:1.7;">
+            Its time complexity is Θ(n<sup>2.807</sup>),
+            which is asymptotically better than the conventional
+            algorithm's Θ(n³). Although it involves additional
+            operations and memory requirements, it demonstrates
+            how mathematical techniques can improve algorithm
+            efficiency.
+        </p>
+
+    </section>
+
+
+    <!-- References -->
+    <section id="references" style="margin-bottom: 30px;">
+
+        <h2 style="font-weight: bold; color: #1f3a5f; border-bottom: 2px solid #ddd; padding-bottom: 8px; font-size:24px;">
+            13. References
+        </h2>
+
+        <ol style="font-size: 16px; padding-left: 25px;">
+
+            <li style="margin-bottom: 10px;">
+                Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest,
+                and Clifford Stein, <em>Introduction to Algorithms</em>.
+            </li>
+
+            <li style="margin-bottom: 10px;">
+                Volker Strassen, "Gaussian Elimination is Not Optimal",
+                1969.
+            </li>
+
+            <li style="margin-bottom: 10px;">
+                <a href="https://www.geeksforgeeks.org/dsa/strassens-matrix-multiplication/" target="_blank" style="color: #1f3a5f;">
+                    GeeksforGeeks – Strassen's Matrix Multiplication
+                </a>
+            </li>
+
+            <li style="margin-bottom: 10px;">
+                <a href="https://ocw.mit.edu/" target="_blank" style="color: #1f3a5f;">
+                    MIT OpenCourseWare – Algorithms
+                </a>
+            </li>
+
+        </ol>
+
+    </section>
+
+
+    <!-- Thank You -->
+    <section id="thank-you" style="text-align: center; padding: 22px; background-color: #f5f7fa; border: 1px solid #ddd; border-radius: 5px;">
+
+        <h3 style="font-weight: bold; color: #1f3a5f; margin: 0; font-size:21px;">
+            End of Strassen's Matrix Multiplication
+        </h3>
+
+        <p style="font-size: 14px; font-style: italic; color: #666; margin-bottom: 0; line-height:1.7;">
+            Reducing Multiplications Through Divide and Conquer.
+        </p>
+
+    </section>
+
+</main>
+</body>
+</html>
